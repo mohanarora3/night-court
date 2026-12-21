@@ -22,9 +22,9 @@ hackathon (17–23 December 2026, closes Wed 23 Dec 11:59 PM IST).
 | Four agent roles with conservative classification | **works**, 41 automated tests |
 | Public GitHub repo | **published**: https://github.com/mohanarora3/night-court, CI green on main |
 | SonarQube quality gate green on main | **passed** on main, read from SonarQube Cloud (`mohanarora3_night-court`). It is a new-code gate: 0 new issues. The project as a whole still carries 1 reliability and 1 maintainability issue and 37.3% coverage |
-| Unattended six-hour Omega run + timestamped log | **running**: Omega 1.8.3 supervising the crew from 11:16 IST, log in `runs/omega-night-shift.log` |
+| Unattended six-hour Omega run + timestamped log | **done, with one caveat**: 11:16:32–17:16:32 IST, 27 jobs, 1,765 test runs, 49 `flaky`, 27 `real_bug`, 49 patches verified, 1,940-line log in `runs/omega-night-shift.log`. It was not one uninterrupted process (12 restarts, each resumed from durable state); see below |
 | Tirion as the authoring tool | **not used**: CLI not installed, no provider key. See `docs/integrations.md` |
-| Three-minute demo video | outline in `docs/demo.md`, not recorded |
+| Three-minute demo video | shot list ready in `docs/video-script.md`, not recorded |
 | Feedback form on Tirion and Omega | **not submitted** |
 
 Nothing in this repository claims a live Omega run, a Tirion session, a
@@ -121,12 +121,30 @@ Night Court jobs in chunks against its durable queue and appends every step to
 new one.
 
 This host kills detached processes when the controlling shell exits, so the
-supervisor was restarted several times during the window. Each restart is in the
+supervisor was restarted **12 times** during the window. Each restart is in the
 log, and each one **resumed from durable state** rather than beginning again,
 which is the same property the kill/resume demonstration shows. It was therefore
 **not one uninterrupted process**; the strict reading of the gate needs a host
 that does not kill it, which is what running on Omega's own infrastructure
 provides.
+
+### What the six hours produced
+
+| Measure | Value |
+| --- | --- |
+| Window | 11:16:32 to 17:16:32 IST, 21 December 2026 |
+| Crew jobs | 27, every one `completed` |
+| Test-command runs | 1,765 |
+| Classifications | 49 `flaky`, 27 `real_bug` |
+| Patches | 49 generated, 49 verified by re-running the test, 0 failed |
+| Log | `runs/omega-night-shift.log`, 1,940 lines, 28 job sections |
+| Restarts | 12, each resumed from durable state |
+
+Two of the 27 jobs classified only two of the three fixture tests. The scout
+samples a test only if it failed in the scout's own initial suite run, and the
+worker test does not fail on every suite run, so it was not always detected. The
+job still completed and patched what it found. Real bugs are classified and left
+alone: `allow_real_bug_fixes` is off, so the pricing test is reported, not fixed.
 
 The local model was installed and exercised rather than merely assumed:
 Ollama 0.40.25 serving `qwen2.5-coder:1.5b`, driven through
