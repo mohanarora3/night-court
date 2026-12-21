@@ -53,7 +53,7 @@ state and resume, roles, adapters, checks and status.
 6. Bailiff with randomised verification and the regression guard.
 7. Controller with the phase machine, budget, stop, resume, stall guard.
 8. Report, CLI, adapters, docs, scripts.
-9. Checks: 41 tests, ruff clean, mypy clean.
+9. Checks: 49 tests, ruff clean, mypy clean.
 
 ## 4. Known gaps
 
