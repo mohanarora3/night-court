@@ -22,8 +22,8 @@ hackathon (17–23 December 2026, closes Wed 23 Dec 11:59 PM IST).
 | Four agent roles with conservative classification | **works**, 49 automated tests |
 | Public GitHub repo | **published**: https://github.com/mohanarora3/night-court, CI green on main |
 | SonarQube quality gate green on main | **passed** on main, read from SonarQube Cloud (`mohanarora3_night-court`): all six conditions OK, new-code coverage 83.3%. It is a new-code gate, so it says nothing about the rest of the project, which still carries 1 reliability and 1 maintainability issue and 47.8% coverage |
-| Unattended six-hour Omega run + timestamped log | **done, with one caveat**: 11:16:32–17:16:32 IST, 27 jobs, 1,765 test runs, 49 `flaky`, 27 `real_bug`, 49 patches verified, 1,940-line log in `runs/omega-night-shift.log`. It was not one uninterrupted process (12 restarts, each resumed from durable state); see below |
-| Tirion as the authoring tool | **not used**: CLI not installed, no provider key. See `docs/integrations.md` |
+| Unattended six-hour Omega run + timestamped log | **done, with two caveats**: 11:16:32–17:16:32 IST, 27 jobs, 1,765 test runs, 49 `flaky`, 27 `real_bug`, 49 patches verified, 1,940-line log in `runs/omega-night-shift.log`. It was not one uninterrupted process, and it was not twelve clean resumptions either (12 restarts, most resumed from durable state, one started a fresh job after a state loss); see below |
+| Tirion as the authoring tool | **not used**: the CLI was installed and its headless interface is coded against, but no authoring session has ever run, so this requirement is **unmet**. The smallest honest session is planned in `docs/tirion-session.md` |
 | Three-minute demo video | shot list ready in `docs/video-script.md`, not recorded |
 | Feedback form on Tirion and Omega | **not submitted** |
 
@@ -101,7 +101,8 @@ nightcourt/            the crew: controller, store, roles, adapters, CLI
 fixtures/flaky_demo/   labelled demo target: 3 known-bad tests, 3 healthy ones
 tests/                 49 tests: state/resume, parsing, classification, patches, verification
 docs/                  integrations, architecture, configuration, demo, troubleshooting,
-                       sonarqube, publishing, feedback-form, plan, status
+                       sonarqube, publishing, feedback-form, plan, status, video-script,
+                       tirion-session, tirion-session-log, submission
 scripts/               demo_local.sh, demo_kill_resume.sh, run_unattended.sh, six_hour_run.sh
 runs/                  timestamped run logs (local logs are not the Omega gate log)
 ```
@@ -121,12 +122,20 @@ Night Court jobs in chunks against its durable queue and appends every step to
 new one.
 
 This host kills detached processes when the controlling shell exits, so the
-supervisor was restarted **12 times** during the window. Each restart is in the
-log, and each one **resumed from durable state** rather than beginning again,
-which is the same property the kill/resume demonstration shows. It was therefore
-**not one uninterrupted process**; the strict reading of the gate needs a host
-that does not kill it, which is what running on Omega's own infrastructure
-provides.
+supervisor was restarted **12 times** during the window. Three of those restarts
+found an unfinished job and **resumed it from the durable queue**; the rest
+started a new job because the previous one had finished.
+
+One restart did not resume. At **11:36** the host restored the workspace from a
+snapshot, which rolled the SQLite state back with it, and the shift started a
+fresh job instead. That is visible in the log rather than only in this sentence:
+the first job's section appears twice, and its timestamps jump from 11:12 to
+05:43, because the database and the exporter's watermark went back together.
+
+So the window spanned six hours unattended, but it was **not one uninterrupted
+process**, and it was **not twelve clean resumptions**. The strict reading of the
+gate needs a host that does not kill it, which is what running on Omega's own
+infrastructure provides.
 
 ### What the six hours produced
 
@@ -138,7 +147,7 @@ provides.
 | Classifications | 49 `flaky`, 27 `real_bug` |
 | Patches | 49 generated, 49 verified by re-running the test, 0 failed |
 | Log | `runs/omega-night-shift.log`, 1,940 lines, 28 job sections |
-| Restarts | 12, each resumed from durable state |
+| Restarts | 12; three resumed an unfinished job from the durable queue, one started a fresh job after a state loss |
 
 Two of the 27 jobs classified only two of the three fixture tests. The scout
 samples a test only if it failed in the scout's own initial suite run, and the
