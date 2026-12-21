@@ -52,7 +52,16 @@ primary = { source = "oauth", scope = "user", id = "github-copilot" }
 Then it prints a code for https://github.com/login/device. Nothing in the auth
 documentation mentions that the profile has to be written by hand first.
 
-*Status: observed by experiment on a fresh install.*
+It is not Copilot-specific. On the same install, `tirion auth login
+openai-codex --no-browser` refuses with the identical sentence,
+`Provider profile "openai-codex" does not exist; create it in Config first`, so
+every subscription profile has to be created by hand before its sign-in can
+start. The settings schema names `bedrock`, `claude_code`, `ollama` and
+`openai_codex`, but `provider_profiles` accepts any profile name, which is why
+`github-copilot` works once the block is there. `tirion config validate` accepts
+the block and prints `config OK`.
+
+*Status: observed by experiment on a fresh install (0.5.0.983).*
 
 ### What is missing
 
