@@ -1,0 +1,41 @@
+You are working in a Python 3.10 repository at /workspace/night-court-fresh. It is
+"Night Court", a crew that finds, classifies, fixes and verifies flaky tests. Read
+README.md and nightcourt/cli.py first.
+
+Task: add a `--fail-on` option to the `start` subcommand so an unattended caller
+can tell a clean run from one that found a defect, without parsing JSON.
+
+Exact behaviour:
+
+* `nightcourt start --fail-on real_bug` exits with code 3 after the job finishes
+  if any classification for that job has label "real_bug".
+* `nightcourt start --fail-on unverified_patch` exits with code 3 if any patch
+  for that job has a status other than "verified".
+* `nightcourt start --fail-on either` exits with code 3 if either condition
+  holds.
+* When the flag is omitted, or the job matches neither condition, keep today's
+  behaviour exactly: exit 0 on a finished job, 130 on interruption, 2 on a usage
+  error.
+
+Constraints:
+
+* Change only nightcourt/cli.py, one new test file under tests/, and the
+  Commands section of README.md. Do not touch nightcourt/store.py,
+  nightcourt/report.py, the fixtures, the workflows or the existing tests.
+* No new dependencies. Standard library only.
+* Read the classifications and patches through the existing store API; do not
+  add SQL.
+* The new test must cover all three flag values plus the default, and must not
+  run a real crew job: build the state with the store directly, the way
+  tests/test_export_log.py does.
+* Keep the existing code style: type hints on functions, no bare except, lines
+  under 100 characters, `python -m ruff check nightcourt tests` and
+  `python -m mypy` must stay clean.
+
+When you are done, run:
+
+    python -m pytest -q
+    python -m ruff check nightcourt tests
+    python -m mypy
+
+and report the three results, the files you changed, and the diff.
