@@ -20,10 +20,10 @@ and he decides a partial entry is worth more than none.
 
 ### The paragraph that has to be there
 
-> Built with Claude Code as the authoring tool, not Tirion: Tirion was installed
-> and its headless interface was coded against, but no authoring session was ever
-> run through it, so the requirement that the project be built with Tirion is
-> **unmet**. The crew's fixer is deterministic Python, and no model was in its
+> Written by an AI coding agent working in this repository, not with Tirion:
+> Tirion was installed and its headless interface was coded against, but no
+> authoring session was ever run through it, so the requirement that the project
+> be built with Tirion is **unmet**. The crew's fixer is deterministic Python, and no model was in its
 > decision path. The six-hour window (11:16 to 17:16 IST on 21 December) ran
 > unattended under the Omega CLI's subagent runner, but it was **not one
 > uninterrupted process**: the host kills detached processes, so it spanned
@@ -61,9 +61,10 @@ did, cite the commit, and keep every other sentence.
 * Run log: `runs/omega-night-shift.log` in the repo
 * Feedback on Tirion and Omega: `docs/feedback-form.md`, with the Tirion
   section's status line left in place
-* Anything else asking which tools were used: Claude Code for authoring, Omega
-  CLI for supervision, Ollama installed and tested but not driving anything,
-  SonarQube Cloud for the gate. Tirion: installed, adapter written, no session.
+* Anything else asking which tools were used: an AI coding agent for authoring
+  (name the product yourself if the form asks for one), Omega CLI for
+  supervision, Ollama installed and tested but not driving anything, SonarQube
+  Cloud for the gate. Tirion: installed, adapter written, no session.
 
 ---
 
