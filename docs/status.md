@@ -1,0 +1,126 @@
+# Build status report
+
+Date: 21 December 2026. Night Shift closes 23 December 2026, 11:59 PM IST.
+
+This report separates what was actually run from what was not. Every command and
+number below was produced in this workspace.
+
+## What exists
+
+```
+nightcourt/            controller, SQLite store, runner + pytest plugin, parser,
+                       four roles (scout, judge, fixer, bailiff), patch manager,
+                       report writer, CLI, four adapters
+fixtures/flaky_demo/   labelled demo target: 3 known-bad tests, 3 healthy ones
+tests/                 41 automated tests
+docs/                  integrations, architecture, configuration, demo, troubleshooting, status
+scripts/               demo_local.sh, demo_kill_resume.sh, run_unattended.sh
+```
+
+## What was run, and what it printed
+
+### 1. Automated tests
+
+```
+$ python3 -m pytest -q
+.........................................                                [100%]
+41 passed
+```
+
+Coverage: state persistence and resume recovery, queue claim/idempotency,
+result parsing (plugin JSON and JUnit XML), failure-signature classification, all
+seven Judge rules, all three Fixer strategies, patch safety (removed assertion,
+added skip marker), apply/revert scoping, Bailiff pass/fail/regression/revision
+guards, config validation, credential redaction.
+
+### 2. Lint and types
+
+```
+$ python3 -m ruff check nightcourt tests
+All checks passed!
+
+$ python3 -m mypy
+Success: no issues found in 25 source files
+```
+
+### 3. End-to-end job on the fixture
+
+```
+$ python3 -m nightcourt --config nightcourt.json fixture-init
+$ python3 -m nightcourt --config nightcourt.json start --json
+job job-a573582c8fc7 completed  runs 70  active 29.1s
+  tests/test_counter.py::test_increment_starts_at_one        -> flaky 0.8
+  tests/test_pricing.py::test_discount_rounds_half_up        -> real_bug 0.75
+  tests/test_worker.py::test_worker_finishes_before_assertion -> flaky 0.72
+  patch tests/test_counter.py::test_increment_starts_at_one  reset_shared_state verified
+  patch tests/test_worker.py::test_worker_finishes_before_assertion wait_for_condition verified
+```
+
+70 test-command executions: 6 whole-suite samples, 3 probe sets (10 isolated + 4
+in-suite each), 2 verification sets (10 randomised repetitions + 1 full suite
+each).
+
+### 4. Kill and resume proof
+
+```
+$ KILL_AFTER=7 bash scripts/demo_kill_resume.sh
+--- state left behind by the killed process ---
+job status=running phase=judge active=2.8s
+  items judge_probe   pending 2
+  items judge_probe   running 1
+  items scout_sample  done    6
+  runs recorded: 12
+--- proof ---
+completed items before kill   : 6
+runs retained from before kill: 12
+runs total after resume       : 76
+job final status              : completed (phase done)
+resume detail: interrupted_items_requeued=1, runs_retained=12
+```
+
+### 5. Adapter status
+
+```
+$ python3 -m nightcourt --config nightcourt.json doctor
+tirion: unavailable - Tirion CLI is not installed on this machine
+sonarqube: unavailable - Not configured: missing host, project_key, $SONAR_TOKEN
+omega: unavailable - Omega CLI is not installed
+git: unavailable - Pull requests disabled or unconfigured: missing $GITHUB_TOKEN, a GitHub remote, open_pull_request=true
+```
+
+## Real versus not real
+
+**Real, produced here:** the sample runs, probe runs, classifications, patches,
+verification repetitions, SQLite state, JSONL logs, markdown and JSON reports,
+the kill/resume recovery, and the 41 tests.
+
+**Not real, not claimed:** any Omega run, any Tirion session, any SonarQube
+analysis, any pull request, any public repository.
+
+## Hackathon requirements
+
+| Requirement | State | Blocker |
+| --- | --- | --- |
+| Public GitHub repo, started during the event | not published | owner decision; nothing pushed |
+| README explaining the agents and how to run them | done | - |
+| SonarQube Cloud project, quality gate passing on main | not run | no host, key or token; config and CI workflow are in the repo |
+| Run log of agents working unattended for 6+ hours | not produced | Omega CLI and provider key unavailable; local mode can hold a 6 h budget but that is not an Omega run |
+| Kill/resume demonstration | done locally, in the repo | video not recorded |
+| Demo video <= 3 min | outline only | not recorded |
+| Feedback form on Tirion and Omega | not submitted | needs a real Tirion/Omega session first |
+| Tirion as the authoring tool | not used | CLI and provider key unavailable; disclosed in the README as required |
+
+## What to do next, in order
+
+1. Install Tirion (`curl -fsSL .../install.sh | sh`), configure a provider key,
+   and use it for the remaining authoring work, so the video can show it and the
+   README disclosure can be replaced with the real story.
+2. Create the GitHub repo, push the branch, connect SonarQube Cloud, and get the
+   quality gate to report `OK` on `main`. Then set `adapters.sonarqube.*` and run
+   `nightcourt doctor` to confirm the adapter reports `live`.
+3. Install the Omega CLI (`npm i -g @future-agi/omega`), write the Omega agent
+   spec for the four roles, and start **one uninterrupted** six-hour run that
+   writes its timestamped log to `runs/`. Do not interrupt it.
+4. Record the three-minute video against the outline in `docs/demo.md`, using
+   the separate kill/resume proof for the pull-the-plug shot.
+5. Fill in the feedback form on Tirion and Omega.

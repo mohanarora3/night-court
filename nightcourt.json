@@ -1,0 +1,31 @@
+{
+  "repo_path": ".nightcourt/demo-repo",
+  "test_command": ["python", "-m", "pytest"],
+  "runner": "pytest",
+  "sample_runs": 6,
+  "judge_isolated_runs": 2,
+  "judge_in_suite_runs": 4,
+  "seed_variants": [11, 23, 37, 53, 71],
+  "verify_repetitions": 10,
+  "per_test_timeout_s": 30.0,
+  "whole_run_timeout_s": 900.0,
+  "max_duration_s": 21600,
+  "duty_cycle_s": 0.0,
+  "state_dir": ".nightcourt",
+  "log_dir": "logs",
+  "report_dir": "reports",
+  "branch_prefix": "nightcourt/job-",
+  "commit_verified_patches": true,
+  "allow_real_bug_fixes": false,
+  "open_pull_request": false,
+  "fixer": {
+    "strategies": ["wait_for_condition", "reset_shared_state", "seed_random"],
+    "wait_timeout_s": 2.0,
+    "tirion_enabled": false
+  },
+  "adapters": {
+    "sonarqube": {"host": "", "project_key": "", "token_env": "SONAR_TOKEN"},
+    "omega": {"enabled": false, "cli": "omega", "run_store": ".omega/runs.json"},
+    "git": {"provider": "github", "token_env": "GITHUB_TOKEN", "base_branch": "main"}
+  }
+}

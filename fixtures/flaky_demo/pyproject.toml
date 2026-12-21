@@ -1,0 +1,9 @@
+[project]
+name = "flaky-ledger"
+version = "0.1.0"
+description = "Small ledger project with three known-bad tests (Night Court demo fixture)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"

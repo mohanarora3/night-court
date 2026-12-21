@@ -1,0 +1,12 @@
+# Night Court runtime state (never commit)
+.nightcourt/
+logs/
+reports/
+.omega/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+build/
+dist/
