@@ -1,0 +1,1940 @@
+# Night Court run log, job job-526cf99d2c39
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-526cf99d2c39 base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 18.0s
+
+11:12:42 scout   scout.enqueue            ok             -
+11:12:42 scout   job.started              started        -
+11:12:42 scout   job.run.begin            running        -
+11:12:42 scout   item.claimed             running        item-3d593d557409
+11:12:42 scout   scout.run.start          started        item-3d593d557409
+11:12:43 scout   scout.run.finish         failures       item-3d593d557409
+11:12:43 scout   item.finished            done           item-3d593d557409 elapsed=0.44s active=0.4s
+11:13:00 scout   job.run.end              interrupted    -
+05:43:03 scout   job.resumed              resumed        - interrupted_requeued=0 runs_retained=1
+05:43:03 scout   job.run.begin            running        -
+05:43:03 scout   item.claimed             running        item-445edf754cf3
+05:43:03 scout   scout.run.start          started        item-445edf754cf3
+05:43:03 scout   scout.run.finish         failures       item-445edf754cf3
+05:43:03 scout   item.finished            done           item-445edf754cf3 elapsed=0.411s active=0.9s
+05:43:03 scout   item.claimed             running        item-368d3f54a6a0
+05:43:03 scout   scout.run.start          started        item-368d3f54a6a0
+05:43:04 scout   scout.run.finish         failures       item-368d3f54a6a0
+05:43:04 scout   item.finished            done           item-368d3f54a6a0 elapsed=0.417s active=1.3s
+05:43:04 scout   item.claimed             running        item-e514d45f9677
+05:43:04 scout   scout.run.start          started        item-e514d45f9677
+05:43:04 scout   scout.run.finish         failures       item-e514d45f9677
+05:43:04 scout   item.finished            done           item-e514d45f9677 elapsed=0.433s active=1.7s
+05:43:04 scout   item.claimed             running        item-7f1f52aa255f
+05:43:04 scout   scout.run.start          started        item-7f1f52aa255f
+05:43:05 scout   scout.run.finish         failures       item-7f1f52aa255f
+05:43:05 scout   item.finished            done           item-7f1f52aa255f elapsed=0.418s active=2.1s
+05:43:05 scout   item.claimed             running        item-2e6d4b9cc295
+05:43:05 scout   scout.run.start          started        item-2e6d4b9cc295
+05:43:05 scout   scout.run.finish         failures       item-2e6d4b9cc295
+05:43:05 scout   item.finished            done           item-2e6d4b9cc295 elapsed=0.41s active=2.5s
+05:43:05 scout   scout.classify.queue     ok             -
+05:43:05 scout   phase.advanced           judge          -
+05:43:05 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+05:43:10 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+05:43:10 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=5.456s active=8.0s
+05:43:10 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+05:43:16 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+05:43:16 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=5.383s active=13.4s
+05:43:16 judge   judge.queue.fixes        ok             -
+05:43:16 judge   phase.advanced           fix            -
+05:43:16 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+05:43:16 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+05:43:16 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.019s active=13.4s
+05:43:16 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+05:43:16 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+05:43:16 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.003s active=13.4s
+05:43:16 verify  bailiff.queue            ok             -
+05:43:16 fix     phase.advanced           verify         -
+05:43:16 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+05:43:20 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+05:43:20 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=4.524s active=17.9s
+05:43:20 verify  phase.advanced           report         -
+05:43:20 report  phase.report.queued      queued         -
+05:43:20 report  item.claimed             running        item-eb2213767458
+05:43:21 report  item.finished            done           item-eb2213767458 elapsed=0.077s active=18.0s
+05:43:21 report  phase.advanced           done           -
+05:43:21 done    job.run.end              completed      -
+05:43:21 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-7279dfdcf306
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-7279dfdcf306 base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 40.1s
+
+11:13:46 scout   scout.enqueue            ok             -
+11:13:46 scout   job.started              started        -
+11:13:46 scout   job.run.begin            running        -
+11:13:46 scout   item.claimed             running        item-957a49820685
+11:13:46 scout   scout.run.start          started        item-957a49820685
+11:13:46 scout   scout.run.finish         failures       item-957a49820685
+11:13:46 scout   item.finished            done           item-957a49820685 elapsed=0.438s active=0.4s
+11:14:03 scout   item.claimed             running        item-a6adb8c0ae88
+11:14:03 scout   scout.run.start          started        item-a6adb8c0ae88
+11:14:04 scout   scout.run.finish         failures       item-a6adb8c0ae88
+11:14:04 scout   item.finished            done           item-a6adb8c0ae88 elapsed=0.414s active=0.9s
+11:14:21 scout   item.claimed             running        item-689775bdc108
+11:14:21 scout   scout.run.start          started        item-689775bdc108
+11:14:22 scout   scout.run.finish         failures       item-689775bdc108
+11:14:22 scout   item.finished            done           item-689775bdc108 elapsed=1.073s active=1.9s
+11:14:39 scout   item.claimed             running        item-c5990ebc5ad4
+11:14:39 scout   scout.run.start          started        item-c5990ebc5ad4
+11:14:40 scout   scout.run.finish         failures       item-c5990ebc5ad4
+11:14:40 scout   item.finished            done           item-c5990ebc5ad4 elapsed=1.026s active=3.0s
+11:14:57 scout   item.claimed             running        item-28e221d7f19e
+11:14:57 scout   scout.run.start          started        item-28e221d7f19e
+11:14:59 scout   scout.run.finish         failures       item-28e221d7f19e
+11:14:59 scout   item.finished            done           item-28e221d7f19e elapsed=1.668s active=4.6s
+11:15:16 scout   item.claimed             running        item-3a17ac9cd0c4
+11:15:16 scout   scout.run.start          started        item-3a17ac9cd0c4
+11:15:17 scout   scout.run.finish         failures       item-3a17ac9cd0c4
+11:15:17 scout   item.finished            done           item-3a17ac9cd0c4 elapsed=1.103s active=5.7s
+11:15:34 scout   scout.classify.queue     ok             -
+11:15:34 scout   phase.advanced           judge          -
+11:15:34 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+11:15:47 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+11:15:47 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=13.575s active=19.3s
+11:15:47 judge   job.run.end              interrupted    -
+11:16:32 judge   job.resumed              resumed        - interrupted_requeued=0 runs_retained=20
+11:16:32 judge   job.run.begin            running        -
+11:16:32 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+11:16:38 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+11:16:38 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=5.476s active=24.8s
+11:16:38 judge   item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+11:16:44 judge   judge.classified         flaky          tests/test_worker.py::test_worker_finishes_before_assertion
+11:16:44 judge   item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=5.63s active=30.4s
+11:16:44 judge   judge.queue.fixes        ok             -
+11:16:44 judge   phase.advanced           fix            -
+11:16:44 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+11:16:44 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+11:16:44 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.026s active=30.4s
+11:16:44 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+11:16:44 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+11:16:44 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.002s active=30.4s
+11:16:44 fix     item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+11:16:44 fix     fixer.patched            applied        tests/test_worker.py::test_worker_finishes_before_assertion
+11:16:44 fix     item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=0.019s active=30.5s
+11:16:44 verify  bailiff.queue            ok             -
+11:16:44 fix     phase.advanced           verify         -
+11:16:44 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+11:16:48 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+11:16:48 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=4.71s active=35.2s
+11:16:48 verify  item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+11:16:53 verify  bailiff.verified         fixed_verified tests/test_worker.py::test_worker_finishes_before_assertion
+11:16:53 verify  item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=4.894s active=40.1s
+11:16:53 verify  phase.advanced           report         -
+11:16:53 report  phase.report.queued      queued         -
+11:16:53 report  item.claimed             running        item-e95fcb6e8f79
+11:16:53 report  item.finished            done           item-e95fcb6e8f79 elapsed=0.005s active=40.1s
+11:16:53 report  phase.advanced           done           -
+11:16:53 done    job.run.end              completed      -
+11:16:53 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-15bb50e46642
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-15bb50e46642 base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 32.3s
+
+11:16:54 scout   scout.enqueue            ok             -
+11:16:54 scout   job.started              started        -
+11:16:54 scout   job.run.begin            running        -
+11:16:54 scout   item.claimed             running        item-85c04dd6076e
+11:16:54 scout   scout.run.start          started        item-85c04dd6076e
+11:16:55 scout   scout.run.finish         failures       item-85c04dd6076e
+11:16:55 scout   item.finished            done           item-85c04dd6076e elapsed=0.425s active=0.4s
+11:17:12 scout   item.claimed             running        item-d3dea8fcc5c3
+11:17:12 scout   scout.run.start          started        item-d3dea8fcc5c3
+11:17:12 scout   scout.run.finish         failures       item-d3dea8fcc5c3
+11:17:12 scout   item.finished            done           item-d3dea8fcc5c3 elapsed=0.426s active=0.9s
+11:17:29 scout   item.claimed             running        item-cec1ba8d1664
+11:17:29 scout   scout.run.start          started        item-cec1ba8d1664
+11:17:30 scout   scout.run.finish         failures       item-cec1ba8d1664
+11:17:30 scout   item.finished            done           item-cec1ba8d1664 elapsed=0.419s active=1.3s
+11:17:47 scout   item.claimed             running        item-65fef9a5c7e8
+11:17:47 scout   scout.run.start          started        item-65fef9a5c7e8
+11:17:47 scout   scout.run.finish         failures       item-65fef9a5c7e8
+11:17:47 scout   item.finished            done           item-65fef9a5c7e8 elapsed=0.464s active=1.7s
+11:18:04 scout   item.claimed             running        item-2d4858b44c78
+11:18:04 scout   scout.run.start          started        item-2d4858b44c78
+11:18:04 scout   scout.run.finish         failures       item-2d4858b44c78
+11:18:04 scout   item.finished            done           item-2d4858b44c78 elapsed=0.479s active=2.2s
+11:18:21 scout   item.claimed             running        item-2b08f04fa988
+11:18:21 scout   scout.run.start          started        item-2b08f04fa988
+11:18:22 scout   scout.run.finish         clean          item-2b08f04fa988
+11:18:22 scout   item.finished            done           item-2b08f04fa988 elapsed=0.404s active=2.6s
+11:18:32 scout   job.run.end              interrupted    -
+11:27:14 scout   job.resumed              resumed        - interrupted_requeued=0 runs_retained=6
+11:27:14 scout   job.run.begin            running        -
+11:27:14 scout   scout.classify.queue     ok             -
+11:27:14 scout   phase.advanced           judge          -
+11:27:14 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+11:27:21 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+11:27:21 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=6.343s active=9.0s
+11:27:21 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+11:27:26 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+11:27:26 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=5.854s active=14.8s
+11:27:26 judge   item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+11:27:33 judge   judge.classified         flaky          tests/test_worker.py::test_worker_finishes_before_assertion
+11:27:33 judge   item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=6.197s active=21.0s
+11:27:33 judge   judge.queue.fixes        ok             -
+11:27:33 judge   phase.advanced           fix            -
+11:27:33 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+11:27:33 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+11:27:33 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.346s active=21.4s
+11:27:33 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+11:27:33 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+11:27:33 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.003s active=21.4s
+11:27:33 fix     item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+11:27:33 fix     fixer.patched            applied        tests/test_worker.py::test_worker_finishes_before_assertion
+11:27:33 fix     item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=0.075s active=21.4s
+11:27:33 verify  bailiff.queue            ok             -
+11:27:33 fix     phase.advanced           verify         -
+11:27:33 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+11:27:39 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+11:27:39 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=5.447s active=26.9s
+11:27:39 verify  item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+11:27:44 verify  bailiff.verified         fixed_verified tests/test_worker.py::test_worker_finishes_before_assertion
+11:27:44 verify  item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=5.397s active=32.3s
+11:27:44 verify  phase.advanced           report         -
+11:27:44 report  phase.report.queued      queued         -
+11:27:44 report  item.claimed             running        item-9423f6aae0c4
+11:27:44 report  item.finished            done           item-9423f6aae0c4 elapsed=0.025s active=32.3s
+11:27:44 report  phase.advanced           done           -
+11:27:44 done    job.run.end              completed      -
+11:27:44 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-b1ff51a6979f
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-b1ff51a6979f base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 32.7s
+
+11:36:35 scout   scout.enqueue            ok             -
+11:36:35 scout   job.started              started        -
+11:36:35 scout   job.run.begin            running        -
+11:36:35 scout   item.claimed             running        item-46fe27f45b53
+11:36:35 scout   scout.run.start          started        item-46fe27f45b53
+11:36:35 scout   scout.run.finish         failures       item-46fe27f45b53
+11:36:35 scout   item.finished            done           item-46fe27f45b53 elapsed=0.685s active=0.7s
+11:36:52 scout   item.claimed             running        item-b73966d50ddc
+11:36:52 scout   scout.run.start          started        item-b73966d50ddc
+11:36:53 scout   scout.run.finish         failures       item-b73966d50ddc
+11:36:53 scout   item.finished            done           item-b73966d50ddc elapsed=0.473s active=1.2s
+11:45:49 scout   job.resumed              resumed        - interrupted_requeued=0 runs_retained=2
+11:45:49 scout   job.run.begin            running        -
+11:45:49 scout   item.claimed             running        item-d88f4227c839
+11:45:49 scout   scout.run.start          started        item-d88f4227c839
+11:45:50 scout   scout.run.finish         failures       item-d88f4227c839
+11:45:50 scout   item.finished            done           item-d88f4227c839 elapsed=0.899s active=2.1s
+11:45:50 scout   item.claimed             running        item-4c778584fd8e
+11:45:50 scout   scout.run.start          started        item-4c778584fd8e
+11:45:51 scout   scout.run.finish         failures       item-4c778584fd8e
+11:45:51 scout   item.finished            done           item-4c778584fd8e elapsed=0.456s active=2.5s
+11:45:51 scout   item.claimed             running        item-400753223cdc
+11:45:51 scout   scout.run.start          started        item-400753223cdc
+11:45:51 scout   scout.run.finish         failures       item-400753223cdc
+11:45:51 scout   item.finished            done           item-400753223cdc elapsed=0.44s active=3.0s
+11:45:51 scout   item.claimed             running        item-396672e85778
+11:45:51 scout   scout.run.start          started        item-396672e85778
+11:45:52 scout   scout.run.finish         clean          item-396672e85778
+11:45:52 scout   item.finished            done           item-396672e85778 elapsed=0.422s active=3.4s
+11:45:52 scout   scout.classify.queue     ok             -
+11:45:52 scout   phase.advanced           judge          -
+11:45:52 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+11:45:57 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+11:45:57 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=5.651s active=9.0s
+11:45:57 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+11:46:03 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+11:46:03 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=5.685s active=14.7s
+11:46:03 judge   item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+11:46:09 judge   judge.classified         flaky          tests/test_worker.py::test_worker_finishes_before_assertion
+11:46:09 judge   item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=5.882s active=20.6s
+11:46:09 judge   judge.queue.fixes        ok             -
+11:46:09 judge   phase.advanced           fix            -
+11:46:09 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+11:46:09 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+11:46:09 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.33s active=20.9s
+11:46:09 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+11:46:09 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+11:46:09 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.002s active=20.9s
+11:46:09 fix     item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+11:46:09 fix     fixer.patched            applied        tests/test_worker.py::test_worker_finishes_before_assertion
+11:46:09 fix     item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=0.062s active=21.0s
+11:46:09 verify  bailiff.queue            ok             -
+11:46:09 fix     phase.advanced           verify         -
+11:46:09 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+11:46:15 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+11:46:15 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=5.824s active=26.8s
+11:46:15 verify  item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+11:46:21 verify  bailiff.verified         fixed_verified tests/test_worker.py::test_worker_finishes_before_assertion
+11:46:21 verify  item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=5.851s active=32.7s
+11:46:21 verify  phase.advanced           report         -
+11:46:21 report  phase.report.queued      queued         -
+11:46:21 report  item.claimed             running        item-a2662cb43f7b
+11:46:21 report  item.finished            done           item-a2662cb43f7b elapsed=0.034s active=32.7s
+11:46:21 report  phase.advanced           done           -
+11:46:21 done    job.run.end              completed      -
+11:46:21 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-526cf99d2c39
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-526cf99d2c39 base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 18.0s
+
+11:12:42 scout   scout.enqueue            ok             -
+11:12:42 scout   job.started              started        -
+11:12:42 scout   job.run.begin            running        -
+11:12:42 scout   item.claimed             running        item-3d593d557409
+11:12:42 scout   scout.run.start          started        item-3d593d557409
+11:12:43 scout   scout.run.finish         failures       item-3d593d557409
+11:12:43 scout   item.finished            done           item-3d593d557409 elapsed=0.44s active=0.4s
+11:13:00 scout   job.run.end              interrupted    -
+05:43:03 scout   job.resumed              resumed        - interrupted_requeued=0 runs_retained=1
+05:43:03 scout   job.run.begin            running        -
+05:43:03 scout   item.claimed             running        item-445edf754cf3
+05:43:03 scout   scout.run.start          started        item-445edf754cf3
+05:43:03 scout   scout.run.finish         failures       item-445edf754cf3
+05:43:03 scout   item.finished            done           item-445edf754cf3 elapsed=0.411s active=0.9s
+05:43:03 scout   item.claimed             running        item-368d3f54a6a0
+05:43:03 scout   scout.run.start          started        item-368d3f54a6a0
+05:43:04 scout   scout.run.finish         failures       item-368d3f54a6a0
+05:43:04 scout   item.finished            done           item-368d3f54a6a0 elapsed=0.417s active=1.3s
+05:43:04 scout   item.claimed             running        item-e514d45f9677
+05:43:04 scout   scout.run.start          started        item-e514d45f9677
+05:43:04 scout   scout.run.finish         failures       item-e514d45f9677
+05:43:04 scout   item.finished            done           item-e514d45f9677 elapsed=0.433s active=1.7s
+05:43:04 scout   item.claimed             running        item-7f1f52aa255f
+05:43:04 scout   scout.run.start          started        item-7f1f52aa255f
+05:43:05 scout   scout.run.finish         failures       item-7f1f52aa255f
+05:43:05 scout   item.finished            done           item-7f1f52aa255f elapsed=0.418s active=2.1s
+05:43:05 scout   item.claimed             running        item-2e6d4b9cc295
+05:43:05 scout   scout.run.start          started        item-2e6d4b9cc295
+05:43:05 scout   scout.run.finish         failures       item-2e6d4b9cc295
+05:43:05 scout   item.finished            done           item-2e6d4b9cc295 elapsed=0.41s active=2.5s
+05:43:05 scout   scout.classify.queue     ok             -
+05:43:05 scout   phase.advanced           judge          -
+05:43:05 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+05:43:10 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+05:43:10 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=5.456s active=8.0s
+05:43:10 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+05:43:16 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+05:43:16 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=5.383s active=13.4s
+05:43:16 judge   judge.queue.fixes        ok             -
+05:43:16 judge   phase.advanced           fix            -
+05:43:16 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+05:43:16 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+05:43:16 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.019s active=13.4s
+05:43:16 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+05:43:16 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+05:43:16 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.003s active=13.4s
+05:43:16 verify  bailiff.queue            ok             -
+05:43:16 fix     phase.advanced           verify         -
+05:43:16 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+05:43:20 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+05:43:20 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=4.524s active=17.9s
+05:43:20 verify  phase.advanced           report         -
+05:43:20 report  phase.report.queued      queued         -
+05:43:20 report  item.claimed             running        item-eb2213767458
+05:43:21 report  item.finished            done           item-eb2213767458 elapsed=0.077s active=18.0s
+05:43:21 report  phase.advanced           done           -
+05:43:21 done    job.run.end              completed      -
+05:43:21 done    omega.trace_bundle       written        -
+2026-12-21T12:04:36+05:30 shift start (or restart) window=21600s chunk=1200s duty=17s model=ollama:qwen2.5-coder:1.5b anchored=1797831992
+2026-12-21T12:04:36+05:30 shift crew = Night Court's durable queue; this process runs under Omega
+2026-12-21T12:04:37+05:30 shift starting a new crew job (budget 1200s, duty 17s)
+2026-12-21T12:13:57+05:30 shift start (or restart) window=21600s chunk=1200s duty=17s model=ollama:qwen2.5-coder:1.5b anchored=1797831992
+2026-12-21T12:13:57+05:30 shift crew = Night Court's durable queue; this process runs under Omega
+2026-12-21T12:13:57+05:30 shift starting a new crew job (budget 1200s, duty 17s)
+2026-12-21T12:23:14+05:30 shift start (or restart) window=21600s chunk=1200s duty=17s model=ollama:qwen2.5-coder:1.5b anchored=1797831992
+2026-12-21T12:23:14+05:30 shift crew = Night Court's durable queue; this process runs under Omega
+2026-12-21T12:23:14+05:30 shift starting a new crew job (budget 1200s, duty 17s)
+2026-12-21T12:32:43+05:30 shift start (or restart) window=21600s chunk=1200s duty=17s model=ollama:qwen2.5-coder:1.5b anchored=1797831992
+2026-12-21T12:32:43+05:30 shift crew = Night Court's durable queue; this process runs under Omega
+2026-12-21T12:32:43+05:30 shift starting a new crew job (budget 1200s, duty 17s)
+2026-12-21T12:41:53+05:30 shift start (or restart) window=21600s chunk=120s duty=6s model=ollama:qwen2.5-coder:1.5b anchored=1797831992
+2026-12-21T12:41:53+05:30 shift crew = Night Court's durable queue; this process runs under Omega
+2026-12-21T12:41:54+05:30 shift starting a new crew job (budget 120s, duty 6s)
+2026-12-21T12:51:19+05:30 shift start (or restart) window=21600s chunk=120s duty=6s model=ollama:qwen2.5-coder:1.5b anchored=1797831992
+2026-12-21T12:51:19+05:30 shift crew = Night Court's durable queue; this process runs under Omega
+2026-12-21T12:51:19+05:30 shift starting a new crew job (budget 120s, duty 6s)
+2026-12-21T13:00:42+05:30 shift start (or restart) window=21600s chunk=90s duty=1s model=ollama:qwen2.5-coder:1.5b anchored=1797831992
+2026-12-21T13:00:42+05:30 shift crew = Night Court's durable queue; this process runs under Omega
+2026-12-21T13:00:42+05:30 shift starting a new crew job (budget 90s, duty 1s)
+
+# Night Court run log, job job-c9f7b7cbd49d
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-c9f7b7cbd49d base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 32.9s
+
+13:09:51 scout   scout.enqueue            ok             -
+13:09:51 scout   job.started              started        -
+13:09:51 scout   job.run.begin            running        -
+13:09:51 scout   item.claimed             running        item-26fa99d5174e
+13:09:51 scout   scout.run.start          started        item-26fa99d5174e
+13:09:52 scout   scout.run.finish         failures       item-26fa99d5174e
+13:09:52 scout   item.finished            done           item-26fa99d5174e elapsed=0.687s active=0.7s
+13:09:53 scout   item.claimed             running        item-09f6216ef519
+13:09:53 scout   scout.run.start          started        item-09f6216ef519
+13:09:53 scout   scout.run.finish         failures       item-09f6216ef519
+13:09:53 scout   item.finished            done           item-09f6216ef519 elapsed=0.526s active=1.2s
+13:09:54 scout   item.claimed             running        item-f6a15a0a28c9
+13:09:54 scout   scout.run.start          started        item-f6a15a0a28c9
+13:09:55 scout   scout.run.finish         failures       item-f6a15a0a28c9
+13:09:55 scout   item.finished            done           item-f6a15a0a28c9 elapsed=0.455s active=1.7s
+13:09:56 scout   item.claimed             running        item-093d660b8cba
+13:09:56 scout   scout.run.start          started        item-093d660b8cba
+13:09:56 scout   scout.run.finish         failures       item-093d660b8cba
+13:09:56 scout   item.finished            done           item-093d660b8cba elapsed=0.489s active=2.2s
+13:09:57 scout   item.claimed             running        item-5745b45789f1
+13:09:57 scout   scout.run.start          started        item-5745b45789f1
+13:09:58 scout   scout.run.finish         failures       item-5745b45789f1
+13:09:58 scout   item.finished            done           item-5745b45789f1 elapsed=0.492s active=2.6s
+13:09:59 scout   item.claimed             running        item-2be6755a2afb
+13:09:59 scout   scout.run.start          started        item-2be6755a2afb
+13:09:59 scout   scout.run.finish         clean          item-2be6755a2afb
+13:09:59 scout   item.finished            done           item-2be6755a2afb elapsed=0.457s active=3.1s
+13:10:00 scout   scout.classify.queue     ok             -
+13:10:00 scout   phase.advanced           judge          -
+13:10:00 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+13:10:06 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+13:10:06 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=6.103s active=9.2s
+13:10:07 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+13:10:14 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+13:10:14 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=6.428s active=15.6s
+13:10:15 judge   item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+13:10:21 judge   judge.classified         flaky          tests/test_worker.py::test_worker_finishes_before_assertion
+13:10:21 judge   item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=6.453s active=22.1s
+13:10:22 judge   judge.queue.fixes        ok             -
+13:10:22 judge   phase.advanced           fix            -
+13:10:22 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+13:10:22 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+13:10:22 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.054s active=22.1s
+13:10:23 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+13:10:23 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+13:10:23 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.013s active=22.2s
+13:10:24 fix     item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+13:10:24 fix     fixer.patched            applied        tests/test_worker.py::test_worker_finishes_before_assertion
+13:10:24 fix     item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=0.043s active=22.2s
+13:10:25 verify  bailiff.queue            ok             -
+13:10:25 fix     phase.advanced           verify         -
+13:10:25 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+13:10:30 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+13:10:30 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=5.073s active=27.3s
+13:10:31 verify  item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+13:10:37 verify  bailiff.verified         fixed_verified tests/test_worker.py::test_worker_finishes_before_assertion
+13:10:37 verify  item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=5.605s active=32.9s
+13:10:38 verify  phase.advanced           report         -
+13:10:38 report  phase.report.queued      queued         -
+13:10:38 report  item.claimed             running        item-8e0dcc501d31
+13:10:38 report  item.finished            done           item-8e0dcc501d31 elapsed=0.026s active=32.9s
+13:10:39 report  phase.advanced           done           -
+13:10:39 done    job.run.end              completed      -
+13:10:39 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-e7ef78ccfffc
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-e7ef78ccfffc base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 35.7s
+
+13:19:12 scout   scout.enqueue            ok             -
+13:19:12 scout   job.started              started        -
+13:19:12 scout   job.run.begin            running        -
+13:19:12 scout   item.claimed             running        item-5e0d3311edf0
+13:19:12 scout   scout.run.start          started        item-5e0d3311edf0
+13:19:13 scout   scout.run.finish         failures       item-5e0d3311edf0
+13:19:13 scout   item.finished            done           item-5e0d3311edf0 elapsed=0.64s active=0.6s
+13:19:14 scout   item.claimed             running        item-321ea9263ff4
+13:19:14 scout   scout.run.start          started        item-321ea9263ff4
+13:19:14 scout   scout.run.finish         failures       item-321ea9263ff4
+13:19:14 scout   item.finished            done           item-321ea9263ff4 elapsed=0.474s active=1.1s
+13:19:15 scout   item.claimed             running        item-d11ac32265e2
+13:19:15 scout   scout.run.start          started        item-d11ac32265e2
+13:19:16 scout   scout.run.finish         failures       item-d11ac32265e2
+13:19:16 scout   item.finished            done           item-d11ac32265e2 elapsed=0.484s active=1.6s
+13:19:17 scout   item.claimed             running        item-902a7270a816
+13:19:17 scout   scout.run.start          started        item-902a7270a816
+13:19:17 scout   scout.run.finish         failures       item-902a7270a816
+13:19:17 scout   item.finished            done           item-902a7270a816 elapsed=0.529s active=2.1s
+13:19:18 scout   item.claimed             running        item-2b20703c31bb
+13:19:18 scout   scout.run.start          started        item-2b20703c31bb
+13:19:19 scout   scout.run.finish         failures       item-2b20703c31bb
+13:19:19 scout   item.finished            done           item-2b20703c31bb elapsed=0.596s active=2.7s
+13:19:20 scout   item.claimed             running        item-d74df8855e5a
+13:19:20 scout   scout.run.start          started        item-d74df8855e5a
+13:19:20 scout   scout.run.finish         failures       item-d74df8855e5a
+13:19:20 scout   item.finished            done           item-d74df8855e5a elapsed=0.555s active=3.3s
+13:19:21 scout   scout.classify.queue     ok             -
+13:19:21 scout   phase.advanced           judge          -
+13:19:21 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+13:19:28 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+13:19:28 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=6.63s active=9.9s
+13:19:29 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+13:19:36 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+13:19:36 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=6.737s active=16.6s
+13:19:37 judge   item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+13:19:44 judge   judge.classified         flaky          tests/test_worker.py::test_worker_finishes_before_assertion
+13:19:44 judge   item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=7.512s active=24.2s
+13:19:45 judge   judge.queue.fixes        ok             -
+13:19:45 judge   phase.advanced           fix            -
+13:19:45 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+13:19:45 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+13:19:45 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.068s active=24.2s
+13:19:46 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+13:19:46 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+13:19:46 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.006s active=24.2s
+13:19:47 fix     item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+13:19:48 fix     fixer.patched            applied        tests/test_worker.py::test_worker_finishes_before_assertion
+13:19:48 fix     item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=0.046s active=24.3s
+13:19:49 verify  bailiff.queue            ok             -
+13:19:49 fix     phase.advanced           verify         -
+13:19:49 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+13:19:55 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+13:19:55 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=6.106s active=30.4s
+13:19:56 verify  item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+13:20:01 verify  bailiff.verified         fixed_verified tests/test_worker.py::test_worker_finishes_before_assertion
+13:20:01 verify  item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=5.308s active=35.7s
+13:20:02 verify  phase.advanced           report         -
+13:20:02 report  phase.report.queued      queued         -
+13:20:02 report  item.claimed             running        item-dc5640676e68
+13:20:02 report  item.finished            done           item-dc5640676e68 elapsed=0.022s active=35.7s
+13:20:03 report  phase.advanced           done           -
+13:20:03 done    job.run.end              completed      -
+13:20:03 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-3ae170d3423f
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-3ae170d3423f base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 31.5s
+
+13:28:31 scout   scout.enqueue            ok             -
+13:28:31 scout   job.started              started        -
+13:28:31 scout   job.run.begin            running        -
+13:28:31 scout   item.claimed             running        item-8cd308fc26c6
+13:28:31 scout   scout.run.start          started        item-8cd308fc26c6
+13:28:32 scout   scout.run.finish         clean          item-8cd308fc26c6
+13:28:32 scout   item.finished            done           item-8cd308fc26c6 elapsed=0.614s active=0.6s
+13:28:33 scout   item.claimed             running        item-cb63b4bbc030
+13:28:33 scout   scout.run.start          started        item-cb63b4bbc030
+13:28:33 scout   scout.run.finish         failures       item-cb63b4bbc030
+13:28:33 scout   item.finished            done           item-cb63b4bbc030 elapsed=0.502s active=1.1s
+13:28:34 scout   item.claimed             running        item-d4c69a419db9
+13:28:34 scout   scout.run.start          started        item-d4c69a419db9
+13:28:35 scout   scout.run.finish         failures       item-d4c69a419db9
+13:28:35 scout   item.finished            done           item-d4c69a419db9 elapsed=0.57s active=1.7s
+13:28:36 scout   item.claimed             running        item-e85f93c75171
+13:28:36 scout   scout.run.start          started        item-e85f93c75171
+13:28:36 scout   scout.run.finish         failures       item-e85f93c75171
+13:28:36 scout   item.finished            done           item-e85f93c75171 elapsed=0.505s active=2.2s
+13:28:37 scout   item.claimed             running        item-c9afc8f129e0
+13:28:37 scout   scout.run.start          started        item-c9afc8f129e0
+13:28:38 scout   scout.run.finish         failures       item-c9afc8f129e0
+13:28:38 scout   item.finished            done           item-c9afc8f129e0 elapsed=0.473s active=2.7s
+13:28:39 scout   item.claimed             running        item-d6412257497f
+13:28:39 scout   scout.run.start          started        item-d6412257497f
+13:28:39 scout   scout.run.finish         failures       item-d6412257497f
+13:28:39 scout   item.finished            done           item-d6412257497f elapsed=0.481s active=3.1s
+13:28:40 scout   scout.classify.queue     ok             -
+13:28:40 scout   phase.advanced           judge          -
+13:28:40 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+13:28:46 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+13:28:46 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=5.903s active=9.0s
+13:28:47 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+13:28:53 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+13:28:53 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=6.08s active=15.1s
+13:28:54 judge   item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+13:29:00 judge   judge.classified         flaky          tests/test_worker.py::test_worker_finishes_before_assertion
+13:29:00 judge   item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=6.141s active=21.3s
+13:29:01 judge   judge.queue.fixes        ok             -
+13:29:01 judge   phase.advanced           fix            -
+13:29:01 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+13:29:01 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+13:29:01 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.06s active=21.3s
+13:29:02 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+13:29:02 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+13:29:02 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.008s active=21.3s
+13:29:03 fix     item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+13:29:03 fix     fixer.patched            applied        tests/test_worker.py::test_worker_finishes_before_assertion
+13:29:03 fix     item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=0.08s active=21.4s
+13:29:04 verify  bailiff.queue            ok             -
+13:29:04 fix     phase.advanced           verify         -
+13:29:04 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+13:29:09 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+13:29:09 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=5.001s active=26.4s
+13:29:10 verify  item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+13:29:15 verify  bailiff.verified         fixed_verified tests/test_worker.py::test_worker_finishes_before_assertion
+13:29:15 verify  item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=5.082s active=31.5s
+13:29:16 verify  phase.advanced           report         -
+13:29:16 report  phase.report.queued      queued         -
+13:29:16 report  item.claimed             running        item-5b7894391acc
+13:29:16 report  item.finished            done           item-5b7894391acc elapsed=0.026s active=31.5s
+13:29:17 report  phase.advanced           done           -
+13:29:18 done    job.run.end              completed      -
+13:29:18 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-97bb7cc4b2dc
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-97bb7cc4b2dc base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 23.7s
+
+13:37:48 scout   scout.enqueue            ok             -
+13:37:48 scout   job.started              started        -
+13:37:48 scout   job.run.begin            running        -
+13:37:48 scout   item.claimed             running        item-68ff51159da6
+13:37:48 scout   scout.run.start          started        item-68ff51159da6
+13:37:49 scout   scout.run.finish         failures       item-68ff51159da6
+13:37:49 scout   item.finished            done           item-68ff51159da6 elapsed=0.661s active=0.7s
+13:37:50 scout   item.claimed             running        item-9941ecdea5c0
+13:37:50 scout   scout.run.start          started        item-9941ecdea5c0
+13:37:50 scout   scout.run.finish         failures       item-9941ecdea5c0
+13:37:50 scout   item.finished            done           item-9941ecdea5c0 elapsed=0.511s active=1.2s
+13:37:51 scout   item.claimed             running        item-04a5637eeaa8
+13:37:51 scout   scout.run.start          started        item-04a5637eeaa8
+13:37:52 scout   scout.run.finish         failures       item-04a5637eeaa8
+13:37:52 scout   item.finished            done           item-04a5637eeaa8 elapsed=0.53s active=1.7s
+13:37:53 scout   item.claimed             running        item-ffb0e832559a
+13:37:53 scout   scout.run.start          started        item-ffb0e832559a
+13:37:54 scout   scout.run.finish         failures       item-ffb0e832559a
+13:37:54 scout   item.finished            done           item-ffb0e832559a elapsed=0.693s active=2.4s
+13:37:55 scout   item.claimed             running        item-20a56cf93b51
+13:37:55 scout   scout.run.start          started        item-20a56cf93b51
+13:37:55 scout   scout.run.finish         failures       item-20a56cf93b51
+13:37:55 scout   item.finished            done           item-20a56cf93b51 elapsed=0.682s active=3.1s
+13:37:56 scout   item.claimed             running        item-12dc38a9d599
+13:37:56 scout   scout.run.start          started        item-12dc38a9d599
+13:37:57 scout   scout.run.finish         failures       item-12dc38a9d599
+13:37:57 scout   item.finished            done           item-12dc38a9d599 elapsed=0.488s active=3.6s
+13:37:58 scout   scout.classify.queue     ok             -
+13:37:58 scout   phase.advanced           judge          -
+13:37:58 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+13:38:05 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+13:38:05 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=6.908s active=10.5s
+13:38:06 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+13:38:13 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+13:38:13 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=7.395s active=17.9s
+13:38:14 judge   judge.queue.fixes        ok             -
+13:38:14 judge   phase.advanced           fix            -
+13:38:14 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+13:38:14 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+13:38:14 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.046s active=17.9s
+13:38:15 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+13:38:15 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+13:38:15 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.004s active=17.9s
+13:38:16 verify  bailiff.queue            ok             -
+13:38:16 fix     phase.advanced           verify         -
+13:38:16 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+13:38:22 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+13:38:22 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=5.745s active=23.7s
+13:38:23 verify  phase.advanced           report         -
+13:38:23 report  phase.report.queued      queued         -
+13:38:23 report  item.claimed             running        item-6d26447e5819
+13:38:23 report  item.finished            done           item-6d26447e5819 elapsed=0.027s active=23.7s
+13:38:24 report  phase.advanced           done           -
+13:38:24 done    job.run.end              completed      -
+13:38:24 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-67370d40a5e4
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-67370d40a5e4 base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 32.4s
+
+13:47:13 scout   scout.enqueue            ok             -
+13:47:13 scout   job.started              started        -
+13:47:13 scout   job.run.begin            running        -
+13:47:13 scout   item.claimed             running        item-bb13d79f7eaf
+13:47:13 scout   scout.run.start          started        item-bb13d79f7eaf
+13:47:14 scout   scout.run.finish         failures       item-bb13d79f7eaf
+13:47:14 scout   item.finished            done           item-bb13d79f7eaf elapsed=0.587s active=0.6s
+13:47:15 scout   item.claimed             running        item-a6dc7a7ff8b9
+13:47:15 scout   scout.run.start          started        item-a6dc7a7ff8b9
+13:47:15 scout   scout.run.finish         failures       item-a6dc7a7ff8b9
+13:47:15 scout   item.finished            done           item-a6dc7a7ff8b9 elapsed=0.461s active=1.0s
+13:47:16 scout   item.claimed             running        item-242321e07ac2
+13:47:16 scout   scout.run.start          started        item-242321e07ac2
+13:47:17 scout   scout.run.finish         failures       item-242321e07ac2
+13:47:17 scout   item.finished            done           item-242321e07ac2 elapsed=0.593s active=1.6s
+13:47:18 scout   item.claimed             running        item-f42568778676
+13:47:18 scout   scout.run.start          started        item-f42568778676
+13:47:18 scout   scout.run.finish         failures       item-f42568778676
+13:47:18 scout   item.finished            done           item-f42568778676 elapsed=0.532s active=2.2s
+13:47:19 scout   item.claimed             running        item-39d1a8259e13
+13:47:19 scout   scout.run.start          started        item-39d1a8259e13
+13:47:20 scout   scout.run.finish         failures       item-39d1a8259e13
+13:47:20 scout   item.finished            done           item-39d1a8259e13 elapsed=0.554s active=2.7s
+13:47:21 scout   item.claimed             running        item-49b200c936a6
+13:47:21 scout   scout.run.start          started        item-49b200c936a6
+13:47:21 scout   scout.run.finish         clean          item-49b200c936a6
+13:47:21 scout   item.finished            done           item-49b200c936a6 elapsed=0.495s active=3.2s
+13:47:22 scout   scout.classify.queue     ok             -
+13:47:22 scout   phase.advanced           judge          -
+13:47:22 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+13:47:28 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+13:47:28 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=6.076s active=9.3s
+13:47:29 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+13:47:36 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+13:47:36 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=6.114s active=15.4s
+13:47:37 judge   item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+13:47:43 judge   judge.classified         flaky          tests/test_worker.py::test_worker_finishes_before_assertion
+13:47:43 judge   item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=6.281s active=21.7s
+13:47:44 judge   judge.queue.fixes        ok             -
+13:47:44 judge   phase.advanced           fix            -
+13:47:44 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+13:47:44 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+13:47:44 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.048s active=21.7s
+13:47:45 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+13:47:45 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+13:47:45 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.004s active=21.7s
+13:47:46 fix     item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+13:47:46 fix     fixer.patched            applied        tests/test_worker.py::test_worker_finishes_before_assertion
+13:47:46 fix     item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=0.055s active=21.8s
+13:47:47 verify  bailiff.queue            ok             -
+13:47:47 fix     phase.advanced           verify         -
+13:47:47 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+13:47:52 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+13:47:52 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=5.081s active=26.9s
+13:47:53 verify  item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+13:47:59 verify  bailiff.verified         fixed_verified tests/test_worker.py::test_worker_finishes_before_assertion
+13:47:59 verify  item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=5.535s active=32.4s
+13:48:00 verify  phase.advanced           report         -
+13:48:00 report  phase.report.queued      queued         -
+13:48:00 report  item.claimed             running        item-b319af173c2f
+13:48:00 report  item.finished            done           item-b319af173c2f elapsed=0.024s active=32.4s
+13:48:01 report  phase.advanced           done           -
+13:48:01 done    job.run.end              completed      -
+13:48:01 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-f19b5c544594
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-f19b5c544594 base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 36.0s
+
+13:56:33 scout   scout.enqueue            ok             -
+13:56:33 scout   job.started              started        -
+13:56:33 scout   job.run.begin            running        -
+13:56:33 scout   item.claimed             running        item-060628290c52
+13:56:33 scout   scout.run.start          started        item-060628290c52
+13:56:33 scout   scout.run.finish         clean          item-060628290c52
+13:56:33 scout   item.finished            done           item-060628290c52 elapsed=0.599s active=0.6s
+13:56:34 scout   item.claimed             running        item-dd10aed50d48
+13:56:34 scout   scout.run.start          started        item-dd10aed50d48
+13:56:35 scout   scout.run.finish         failures       item-dd10aed50d48
+13:56:35 scout   item.finished            done           item-dd10aed50d48 elapsed=0.59s active=1.2s
+13:56:36 scout   item.claimed             running        item-95b270d4058e
+13:56:36 scout   scout.run.start          started        item-95b270d4058e
+13:56:36 scout   scout.run.finish         failures       item-95b270d4058e
+13:56:36 scout   item.finished            done           item-95b270d4058e elapsed=0.549s active=1.7s
+13:56:37 scout   item.claimed             running        item-f1d39fd57d5f
+13:56:37 scout   scout.run.start          started        item-f1d39fd57d5f
+13:56:38 scout   scout.run.finish         failures       item-f1d39fd57d5f
+13:56:38 scout   item.finished            done           item-f1d39fd57d5f elapsed=0.589s active=2.3s
+13:56:39 scout   item.claimed             running        item-2be02cc05b26
+13:56:39 scout   scout.run.start          started        item-2be02cc05b26
+13:56:40 scout   scout.run.finish         failures       item-2be02cc05b26
+13:56:40 scout   item.finished            done           item-2be02cc05b26 elapsed=0.565s active=2.9s
+13:56:41 scout   item.claimed             running        item-5d086916f8b8
+13:56:41 scout   scout.run.start          started        item-5d086916f8b8
+13:56:41 scout   scout.run.finish         failures       item-5d086916f8b8
+13:56:41 scout   item.finished            done           item-5d086916f8b8 elapsed=0.482s active=3.4s
+13:56:42 scout   scout.classify.queue     ok             -
+13:56:42 scout   phase.advanced           judge          -
+13:56:42 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+13:56:49 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+13:56:49 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=6.817s active=10.2s
+13:56:50 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+13:56:57 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+13:56:57 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=7.358s active=17.5s
+13:56:58 judge   item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+13:57:05 judge   judge.classified         flaky          tests/test_worker.py::test_worker_finishes_before_assertion
+13:57:05 judge   item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=6.778s active=24.3s
+13:57:06 judge   judge.queue.fixes        ok             -
+13:57:06 judge   phase.advanced           fix            -
+13:57:06 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+13:57:06 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+13:57:06 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.062s active=24.4s
+13:57:07 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+13:57:07 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+13:57:07 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.003s active=24.4s
+13:57:08 fix     item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+13:57:08 fix     fixer.patched            applied        tests/test_worker.py::test_worker_finishes_before_assertion
+13:57:08 fix     item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=0.053s active=24.4s
+13:57:09 verify  bailiff.queue            ok             -
+13:57:09 fix     phase.advanced           verify         -
+13:57:09 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+13:57:15 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+13:57:15 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=5.426s active=29.9s
+13:57:16 verify  item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+13:57:22 verify  bailiff.verified         fixed_verified tests/test_worker.py::test_worker_finishes_before_assertion
+13:57:22 verify  item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=6.119s active=36.0s
+13:57:23 verify  phase.advanced           report         -
+13:57:23 report  phase.report.queued      queued         -
+13:57:23 report  item.claimed             running        item-16a9293077cd
+13:57:23 report  item.finished            done           item-16a9293077cd elapsed=0.028s active=36.0s
+13:57:24 report  phase.advanced           done           -
+13:57:24 done    job.run.end              completed      -
+13:57:24 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-3f0b9a607a4e
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-3f0b9a607a4e base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 23.5s
+
+14:05:51 scout   scout.enqueue            ok             -
+14:05:51 scout   job.started              started        -
+14:05:51 scout   job.run.begin            running        -
+14:05:51 scout   item.claimed             running        item-d5c181b4ffb6
+14:05:51 scout   scout.run.start          started        item-d5c181b4ffb6
+14:05:52 scout   scout.run.finish         failures       item-d5c181b4ffb6
+14:05:52 scout   item.finished            done           item-d5c181b4ffb6 elapsed=0.692s active=0.7s
+14:05:53 scout   item.claimed             running        item-a56db89f2695
+14:05:53 scout   scout.run.start          started        item-a56db89f2695
+14:05:54 scout   scout.run.finish         failures       item-a56db89f2695
+14:05:54 scout   item.finished            done           item-a56db89f2695 elapsed=0.556s active=1.2s
+14:05:55 scout   item.claimed             running        item-2d709b465a1c
+14:05:55 scout   scout.run.start          started        item-2d709b465a1c
+14:05:55 scout   scout.run.finish         failures       item-2d709b465a1c
+14:05:55 scout   item.finished            done           item-2d709b465a1c elapsed=0.541s active=1.8s
+14:05:56 scout   item.claimed             running        item-1325c7989b4a
+14:05:56 scout   scout.run.start          started        item-1325c7989b4a
+14:05:57 scout   scout.run.finish         failures       item-1325c7989b4a
+14:05:57 scout   item.finished            done           item-1325c7989b4a elapsed=0.488s active=2.3s
+14:05:58 scout   item.claimed             running        item-ac9a649a1c0f
+14:05:58 scout   scout.run.start          started        item-ac9a649a1c0f
+14:05:58 scout   scout.run.finish         failures       item-ac9a649a1c0f
+14:05:58 scout   item.finished            done           item-ac9a649a1c0f elapsed=0.534s active=2.8s
+14:05:59 scout   item.claimed             running        item-ea36aad07a1a
+14:05:59 scout   scout.run.start          started        item-ea36aad07a1a
+14:06:00 scout   scout.run.finish         failures       item-ea36aad07a1a
+14:06:00 scout   item.finished            done           item-ea36aad07a1a elapsed=0.481s active=3.3s
+14:06:01 scout   scout.classify.queue     ok             -
+14:06:01 scout   phase.advanced           judge          -
+14:06:01 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+14:06:08 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+14:06:08 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=7.458s active=10.8s
+14:06:09 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+14:06:16 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+14:06:16 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=6.648s active=17.4s
+14:06:17 judge   judge.queue.fixes        ok             -
+14:06:17 judge   phase.advanced           fix            -
+14:06:17 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+14:06:17 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+14:06:17 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.069s active=17.5s
+14:06:18 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+14:06:18 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+14:06:18 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.012s active=17.5s
+14:06:19 verify  bailiff.queue            ok             -
+14:06:19 fix     phase.advanced           verify         -
+14:06:19 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+14:06:25 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+14:06:25 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=6.007s active=23.5s
+14:06:26 verify  phase.advanced           report         -
+14:06:26 report  phase.report.queued      queued         -
+14:06:26 report  item.claimed             running        item-58ef5ef92d1f
+14:06:26 report  item.finished            done           item-58ef5ef92d1f elapsed=0.025s active=23.5s
+14:06:27 report  phase.advanced           done           -
+14:06:27 done    job.run.end              completed      -
+14:06:27 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-e90adedfcd60
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-e90adedfcd60 base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 32.6s
+
+14:15:12 scout   scout.enqueue            ok             -
+14:15:12 scout   job.started              started        -
+14:15:12 scout   job.run.begin            running        -
+14:15:12 scout   item.claimed             running        item-ad6414b6e89c
+14:15:12 scout   scout.run.start          started        item-ad6414b6e89c
+14:15:13 scout   scout.run.finish         failures       item-ad6414b6e89c
+14:15:13 scout   item.finished            done           item-ad6414b6e89c elapsed=0.63s active=0.6s
+14:15:14 scout   item.claimed             running        item-3f75649d6566
+14:15:14 scout   scout.run.start          started        item-3f75649d6566
+14:15:15 scout   scout.run.finish         failures       item-3f75649d6566
+14:15:15 scout   item.finished            done           item-3f75649d6566 elapsed=0.568s active=1.2s
+14:15:16 scout   item.claimed             running        item-7f86b4300332
+14:15:16 scout   scout.run.start          started        item-7f86b4300332
+14:15:16 scout   scout.run.finish         failures       item-7f86b4300332
+14:15:16 scout   item.finished            done           item-7f86b4300332 elapsed=0.529s active=1.7s
+14:15:17 scout   item.claimed             running        item-3e48b8885eb4
+14:15:17 scout   scout.run.start          started        item-3e48b8885eb4
+14:15:18 scout   scout.run.finish         failures       item-3e48b8885eb4
+14:15:18 scout   item.finished            done           item-3e48b8885eb4 elapsed=0.516s active=2.2s
+14:15:19 scout   item.claimed             running        item-bbffcd7730e7
+14:15:19 scout   scout.run.start          started        item-bbffcd7730e7
+14:15:19 scout   scout.run.finish         failures       item-bbffcd7730e7
+14:15:19 scout   item.finished            done           item-bbffcd7730e7 elapsed=0.49s active=2.7s
+14:15:20 scout   item.claimed             running        item-a6041c0b9a67
+14:15:20 scout   scout.run.start          started        item-a6041c0b9a67
+14:15:21 scout   scout.run.finish         failures       item-a6041c0b9a67
+14:15:21 scout   item.finished            done           item-a6041c0b9a67 elapsed=0.46s active=3.2s
+14:15:22 scout   scout.classify.queue     ok             -
+14:15:22 scout   phase.advanced           judge          -
+14:15:22 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+14:15:28 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+14:15:28 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=6.005s active=9.2s
+14:15:29 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+14:15:35 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+14:15:35 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=6.43s active=15.6s
+14:15:36 judge   item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+14:15:42 judge   judge.classified         flaky          tests/test_worker.py::test_worker_finishes_before_assertion
+14:15:42 judge   item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=6.207s active=21.8s
+14:15:43 judge   judge.queue.fixes        ok             -
+14:15:43 judge   phase.advanced           fix            -
+14:15:43 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+14:15:43 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+14:15:43 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.062s active=21.9s
+14:15:44 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+14:15:44 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+14:15:44 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.003s active=21.9s
+14:15:45 fix     item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+14:15:45 fix     fixer.patched            applied        tests/test_worker.py::test_worker_finishes_before_assertion
+14:15:45 fix     item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=0.049s active=21.9s
+14:15:46 verify  bailiff.queue            ok             -
+14:15:46 fix     phase.advanced           verify         -
+14:15:47 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+14:15:52 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+14:15:52 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=5.212s active=27.2s
+14:15:53 verify  item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+14:15:58 verify  bailiff.verified         fixed_verified tests/test_worker.py::test_worker_finishes_before_assertion
+14:15:58 verify  item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=5.424s active=32.6s
+14:15:59 verify  phase.advanced           report         -
+14:15:59 report  phase.report.queued      queued         -
+14:15:59 report  item.claimed             running        item-07c87bdd063c
+14:15:59 report  item.finished            done           item-07c87bdd063c elapsed=0.027s active=32.6s
+14:16:00 report  phase.advanced           done           -
+14:16:00 done    job.run.end              completed      -
+14:16:00 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-0b08c2c4cea9
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-0b08c2c4cea9 base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 31.9s
+
+14:24:37 scout   scout.enqueue            ok             -
+14:24:37 scout   job.started              started        -
+14:24:37 scout   job.run.begin            running        -
+14:24:37 scout   item.claimed             running        item-fc1c1e38a684
+14:24:37 scout   scout.run.start          started        item-fc1c1e38a684
+14:24:37 scout   scout.run.finish         failures       item-fc1c1e38a684
+14:24:37 scout   item.finished            done           item-fc1c1e38a684 elapsed=0.587s active=0.6s
+14:24:38 scout   item.claimed             running        item-79cda8f1929f
+14:24:38 scout   scout.run.start          started        item-79cda8f1929f
+14:24:39 scout   scout.run.finish         failures       item-79cda8f1929f
+14:24:39 scout   item.finished            done           item-79cda8f1929f elapsed=0.448s active=1.0s
+14:24:40 scout   item.claimed             running        item-b0551a7b769e
+14:24:40 scout   scout.run.start          started        item-b0551a7b769e
+14:24:40 scout   scout.run.finish         failures       item-b0551a7b769e
+14:24:40 scout   item.finished            done           item-b0551a7b769e elapsed=0.54s active=1.6s
+14:24:41 scout   item.claimed             running        item-abe92e776f63
+14:24:41 scout   scout.run.start          started        item-abe92e776f63
+14:24:42 scout   scout.run.finish         failures       item-abe92e776f63
+14:24:42 scout   item.finished            done           item-abe92e776f63 elapsed=0.487s active=2.1s
+14:24:43 scout   item.claimed             running        item-461ec9f6de5f
+14:24:43 scout   scout.run.start          started        item-461ec9f6de5f
+14:24:43 scout   scout.run.finish         failures       item-461ec9f6de5f
+14:24:43 scout   item.finished            done           item-461ec9f6de5f elapsed=0.464s active=2.5s
+14:24:44 scout   item.claimed             running        item-767940051a8e
+14:24:44 scout   scout.run.start          started        item-767940051a8e
+14:24:45 scout   scout.run.finish         clean          item-767940051a8e
+14:24:45 scout   item.finished            done           item-767940051a8e elapsed=0.484s active=3.0s
+14:24:46 scout   scout.classify.queue     ok             -
+14:24:46 scout   phase.advanced           judge          -
+14:24:46 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+14:24:52 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+14:24:52 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=6.245s active=9.3s
+14:24:53 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+14:24:59 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+14:24:59 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=6.097s active=15.4s
+14:25:00 judge   item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+14:25:06 judge   judge.classified         flaky          tests/test_worker.py::test_worker_finishes_before_assertion
+14:25:06 judge   item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=6.167s active=21.5s
+14:25:07 judge   judge.queue.fixes        ok             -
+14:25:07 judge   phase.advanced           fix            -
+14:25:07 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+14:25:07 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+14:25:07 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.06s active=21.6s
+14:25:08 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+14:25:08 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+14:25:08 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.004s active=21.6s
+14:25:09 fix     item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+14:25:10 fix     fixer.patched            applied        tests/test_worker.py::test_worker_finishes_before_assertion
+14:25:10 fix     item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=0.069s active=21.7s
+14:25:11 verify  bailiff.queue            ok             -
+14:25:11 fix     phase.advanced           verify         -
+14:25:11 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+14:25:15 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+14:25:15 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=4.838s active=26.5s
+14:25:16 verify  item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+14:25:22 verify  bailiff.verified         fixed_verified tests/test_worker.py::test_worker_finishes_before_assertion
+14:25:22 verify  item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=5.342s active=31.8s
+14:25:23 verify  phase.advanced           report         -
+14:25:23 report  phase.report.queued      queued         -
+14:25:23 report  item.claimed             running        item-cccb40d3e814
+14:25:23 report  item.finished            done           item-cccb40d3e814 elapsed=0.052s active=31.9s
+14:25:24 report  phase.advanced           done           -
+14:25:24 done    job.run.end              completed      -
+14:25:24 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-d7bcd1a480b2
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-d7bcd1a480b2 base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 35.3s
+
+14:43:18 scout   scout.enqueue            ok             -
+14:43:18 scout   job.started              started        -
+14:43:18 scout   job.run.begin            running        -
+14:43:18 scout   item.claimed             running        item-0c005d7619b6
+14:43:18 scout   scout.run.start          started        item-0c005d7619b6
+14:43:19 scout   scout.run.finish         failures       item-0c005d7619b6
+14:43:19 scout   item.finished            done           item-0c005d7619b6 elapsed=0.805s active=0.8s
+14:43:20 scout   item.claimed             running        item-d933ac3111f3
+14:43:20 scout   scout.run.start          started        item-d933ac3111f3
+14:43:20 scout   scout.run.finish         failures       item-d933ac3111f3
+14:43:20 scout   item.finished            done           item-d933ac3111f3 elapsed=0.534s active=1.3s
+14:43:21 scout   item.claimed             running        item-c7721fc380fb
+14:43:21 scout   scout.run.start          started        item-c7721fc380fb
+14:43:22 scout   scout.run.finish         failures       item-c7721fc380fb
+14:43:22 scout   item.finished            done           item-c7721fc380fb elapsed=0.576s active=1.9s
+14:43:23 scout   item.claimed             running        item-6e82d0845fec
+14:43:23 scout   scout.run.start          started        item-6e82d0845fec
+14:43:23 scout   scout.run.finish         failures       item-6e82d0845fec
+14:43:23 scout   item.finished            done           item-6e82d0845fec elapsed=0.643s active=2.6s
+14:43:24 scout   item.claimed             running        item-fa2a51ae410a
+14:43:25 scout   scout.run.start          started        item-fa2a51ae410a
+14:43:25 scout   scout.run.finish         failures       item-fa2a51ae410a
+14:43:25 scout   item.finished            done           item-fa2a51ae410a elapsed=0.663s active=3.2s
+14:43:26 scout   item.claimed             running        item-beab804541ce
+14:43:26 scout   scout.run.start          started        item-beab804541ce
+14:43:27 scout   scout.run.finish         failures       item-beab804541ce
+14:43:27 scout   item.finished            done           item-beab804541ce elapsed=0.565s active=3.8s
+14:43:28 scout   scout.classify.queue     ok             -
+14:43:28 scout   phase.advanced           judge          -
+14:43:28 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+14:43:35 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+14:43:35 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=6.832s active=10.6s
+14:43:36 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+14:43:42 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+14:43:42 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=6.656s active=17.3s
+14:43:43 judge   item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+14:43:50 judge   judge.classified         flaky          tests/test_worker.py::test_worker_finishes_before_assertion
+14:43:50 judge   item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=6.756s active=24.0s
+14:43:51 judge   judge.queue.fixes        ok             -
+14:43:51 judge   phase.advanced           fix            -
+14:43:51 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+14:43:51 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+14:43:51 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.064s active=24.1s
+14:43:52 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+14:43:52 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+14:43:52 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.006s active=24.1s
+14:43:53 fix     item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+14:43:53 fix     fixer.patched            applied        tests/test_worker.py::test_worker_finishes_before_assertion
+14:43:53 fix     item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=0.06s active=24.2s
+14:43:54 verify  bailiff.queue            ok             -
+14:43:54 fix     phase.advanced           verify         -
+14:43:54 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+14:44:00 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+14:44:00 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=5.566s active=29.7s
+14:44:01 verify  item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+14:44:06 verify  bailiff.verified         fixed_verified tests/test_worker.py::test_worker_finishes_before_assertion
+14:44:06 verify  item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=5.567s active=35.3s
+14:44:07 verify  phase.advanced           report         -
+14:44:07 report  phase.report.queued      queued         -
+14:44:07 report  item.claimed             running        item-64a8c195a869
+14:44:07 report  item.finished            done           item-64a8c195a869 elapsed=0.024s active=35.3s
+14:44:08 report  phase.advanced           done           -
+14:44:08 done    job.run.end              completed      -
+14:44:08 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-16bf1553a624
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-16bf1553a624 base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 32.4s
+
+14:52:36 scout   scout.enqueue            ok             -
+14:52:36 scout   job.started              started        -
+14:52:36 scout   job.run.begin            running        -
+14:52:36 scout   item.claimed             running        item-5eba5194d44a
+14:52:36 scout   scout.run.start          started        item-5eba5194d44a
+14:52:37 scout   scout.run.finish         failures       item-5eba5194d44a
+14:52:37 scout   item.finished            done           item-5eba5194d44a elapsed=0.685s active=0.7s
+14:52:38 scout   item.claimed             running        item-b072b267f5a6
+14:52:38 scout   scout.run.start          started        item-b072b267f5a6
+14:52:38 scout   scout.run.finish         failures       item-b072b267f5a6
+14:52:38 scout   item.finished            done           item-b072b267f5a6 elapsed=0.48s active=1.2s
+14:52:40 scout   item.claimed             running        item-419e9f187288
+14:52:40 scout   scout.run.start          started        item-419e9f187288
+14:52:40 scout   scout.run.finish         failures       item-419e9f187288
+14:52:40 scout   item.finished            done           item-419e9f187288 elapsed=0.502s active=1.7s
+14:52:41 scout   item.claimed             running        item-4d102959ab73
+14:52:41 scout   scout.run.start          started        item-4d102959ab73
+14:52:42 scout   scout.run.finish         failures       item-4d102959ab73
+14:52:42 scout   item.finished            done           item-4d102959ab73 elapsed=0.545s active=2.2s
+14:52:43 scout   item.claimed             running        item-b910c2d6af01
+14:52:43 scout   scout.run.start          started        item-b910c2d6af01
+14:52:43 scout   scout.run.finish         failures       item-b910c2d6af01
+14:52:43 scout   item.finished            done           item-b910c2d6af01 elapsed=0.452s active=2.7s
+14:52:44 scout   item.claimed             running        item-3e92514be1e1
+14:52:44 scout   scout.run.start          started        item-3e92514be1e1
+14:52:45 scout   scout.run.finish         failures       item-3e92514be1e1
+14:52:45 scout   item.finished            done           item-3e92514be1e1 elapsed=0.541s active=3.2s
+14:52:46 scout   scout.classify.queue     ok             -
+14:52:46 scout   phase.advanced           judge          -
+14:52:46 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+14:52:52 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+14:52:52 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=6.018s active=9.2s
+14:52:53 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+14:52:59 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+14:52:59 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=6.453s active=15.7s
+14:53:00 judge   item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+14:53:06 judge   judge.classified         flaky          tests/test_worker.py::test_worker_finishes_before_assertion
+14:53:06 judge   item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=6.263s active=21.9s
+14:53:07 judge   judge.queue.fixes        ok             -
+14:53:07 judge   phase.advanced           fix            -
+14:53:07 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+14:53:07 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+14:53:07 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.049s active=22.0s
+14:53:08 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+14:53:08 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+14:53:08 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.003s active=22.0s
+14:53:09 fix     item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+14:53:09 fix     fixer.patched            applied        tests/test_worker.py::test_worker_finishes_before_assertion
+14:53:09 fix     item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=0.048s active=22.0s
+14:53:10 verify  bailiff.queue            ok             -
+14:53:10 fix     phase.advanced           verify         -
+14:53:10 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+14:53:16 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+14:53:16 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=5.137s active=27.2s
+14:53:17 verify  item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+14:53:22 verify  bailiff.verified         fixed_verified tests/test_worker.py::test_worker_finishes_before_assertion
+14:53:22 verify  item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=5.217s active=32.4s
+14:53:23 verify  phase.advanced           report         -
+14:53:23 report  phase.report.queued      queued         -
+14:53:23 report  item.claimed             running        item-9b56d73dbd18
+14:53:23 report  item.finished            done           item-9b56d73dbd18 elapsed=0.026s active=32.4s
+14:53:24 report  phase.advanced           done           -
+14:53:24 done    job.run.end              completed      -
+14:53:24 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-19162da55b33
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-19162da55b33 base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 32.2s
+
+15:01:59 scout   scout.enqueue            ok             -
+15:01:59 scout   job.started              started        -
+15:01:59 scout   job.run.begin            running        -
+15:01:59 scout   item.claimed             running        item-70d4b33e18a5
+15:01:59 scout   scout.run.start          started        item-70d4b33e18a5
+15:02:00 scout   scout.run.finish         failures       item-70d4b33e18a5
+15:02:00 scout   item.finished            done           item-70d4b33e18a5 elapsed=0.611s active=0.6s
+15:02:01 scout   item.claimed             running        item-c3a6b1819f3c
+15:02:01 scout   scout.run.start          started        item-c3a6b1819f3c
+15:02:01 scout   scout.run.finish         failures       item-c3a6b1819f3c
+15:02:01 scout   item.finished            done           item-c3a6b1819f3c elapsed=0.488s active=1.1s
+15:02:02 scout   item.claimed             running        item-4f9e1620b06e
+15:02:02 scout   scout.run.start          started        item-4f9e1620b06e
+15:02:03 scout   scout.run.finish         failures       item-4f9e1620b06e
+15:02:03 scout   item.finished            done           item-4f9e1620b06e elapsed=0.502s active=1.6s
+15:02:04 scout   item.claimed             running        item-9c52968a64c1
+15:02:04 scout   scout.run.start          started        item-9c52968a64c1
+15:02:04 scout   scout.run.finish         failures       item-9c52968a64c1
+15:02:04 scout   item.finished            done           item-9c52968a64c1 elapsed=0.551s active=2.2s
+15:02:05 scout   item.claimed             running        item-c000f53dffc4
+15:02:05 scout   scout.run.start          started        item-c000f53dffc4
+15:02:06 scout   scout.run.finish         failures       item-c000f53dffc4
+15:02:06 scout   item.finished            done           item-c000f53dffc4 elapsed=0.445s active=2.6s
+15:02:07 scout   item.claimed             running        item-e35f5f59353b
+15:02:07 scout   scout.run.start          started        item-e35f5f59353b
+15:02:07 scout   scout.run.finish         clean          item-e35f5f59353b
+15:02:07 scout   item.finished            done           item-e35f5f59353b elapsed=0.505s active=3.1s
+15:02:08 scout   scout.classify.queue     ok             -
+15:02:08 scout   phase.advanced           judge          -
+15:02:08 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+15:02:14 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+15:02:14 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=6.181s active=9.3s
+15:02:15 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+15:02:22 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+15:02:22 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=6.114s active=15.4s
+15:02:23 judge   item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+15:02:29 judge   judge.classified         flaky          tests/test_worker.py::test_worker_finishes_before_assertion
+15:02:29 judge   item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=6.313s active=21.7s
+15:02:30 judge   judge.queue.fixes        ok             -
+15:02:30 judge   phase.advanced           fix            -
+15:02:30 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+15:02:30 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+15:02:30 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.05s active=21.8s
+15:02:31 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+15:02:31 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+15:02:31 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.003s active=21.8s
+15:02:32 fix     item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+15:02:32 fix     fixer.patched            applied        tests/test_worker.py::test_worker_finishes_before_assertion
+15:02:32 fix     item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=0.049s active=21.8s
+15:02:33 verify  bailiff.queue            ok             -
+15:02:33 fix     phase.advanced           verify         -
+15:02:33 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+15:02:38 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+15:02:38 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=5.08s active=26.9s
+15:02:39 verify  item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+15:02:44 verify  bailiff.verified         fixed_verified tests/test_worker.py::test_worker_finishes_before_assertion
+15:02:44 verify  item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=5.286s active=32.2s
+15:02:45 verify  phase.advanced           report         -
+15:02:45 report  phase.report.queued      queued         -
+15:02:45 report  item.claimed             running        item-743a18398469
+15:02:45 report  item.finished            done           item-743a18398469 elapsed=0.025s active=32.2s
+15:02:46 report  phase.advanced           done           -
+15:02:46 done    job.run.end              completed      -
+15:02:46 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-d7a2be87a2cb
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-d7a2be87a2cb base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 34.9s
+
+15:11:17 scout   scout.enqueue            ok             -
+15:11:17 scout   job.started              started        -
+15:11:17 scout   job.run.begin            running        -
+15:11:18 scout   item.claimed             running        item-c6b23931d2c1
+15:11:18 scout   scout.run.start          started        item-c6b23931d2c1
+15:11:18 scout   scout.run.finish         failures       item-c6b23931d2c1
+15:11:18 scout   item.finished            done           item-c6b23931d2c1 elapsed=0.739s active=0.7s
+15:11:19 scout   item.claimed             running        item-9c8fc8b46c82
+15:11:19 scout   scout.run.start          started        item-9c8fc8b46c82
+15:11:20 scout   scout.run.finish         failures       item-9c8fc8b46c82
+15:11:20 scout   item.finished            done           item-9c8fc8b46c82 elapsed=0.535s active=1.3s
+15:11:21 scout   item.claimed             running        item-c107bfa08ec9
+15:11:21 scout   scout.run.start          started        item-c107bfa08ec9
+15:11:21 scout   scout.run.finish         failures       item-c107bfa08ec9
+15:11:21 scout   item.finished            done           item-c107bfa08ec9 elapsed=0.55s active=1.8s
+15:11:22 scout   item.claimed             running        item-00bab68b2ca4
+15:11:22 scout   scout.run.start          started        item-00bab68b2ca4
+15:11:23 scout   scout.run.finish         failures       item-00bab68b2ca4
+15:11:23 scout   item.finished            done           item-00bab68b2ca4 elapsed=0.591s active=2.4s
+15:11:24 scout   item.claimed             running        item-6674001e19e1
+15:11:24 scout   scout.run.start          started        item-6674001e19e1
+15:11:24 scout   scout.run.finish         failures       item-6674001e19e1
+15:11:24 scout   item.finished            done           item-6674001e19e1 elapsed=0.529s active=2.9s
+15:11:25 scout   item.claimed             running        item-1d29f5e5b270
+15:11:25 scout   scout.run.start          started        item-1d29f5e5b270
+15:11:26 scout   scout.run.finish         failures       item-1d29f5e5b270
+15:11:26 scout   item.finished            done           item-1d29f5e5b270 elapsed=0.506s active=3.4s
+15:11:27 scout   scout.classify.queue     ok             -
+15:11:27 scout   phase.advanced           judge          -
+15:11:27 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+15:11:33 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+15:11:33 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=6.478s active=9.9s
+15:11:34 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+15:11:42 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+15:11:42 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=7.51s active=17.4s
+15:11:43 judge   item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+15:11:50 judge   judge.classified         flaky          tests/test_worker.py::test_worker_finishes_before_assertion
+15:11:50 judge   item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=6.667s active=24.1s
+15:11:51 judge   judge.queue.fixes        ok             -
+15:11:51 judge   phase.advanced           fix            -
+15:11:51 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+15:11:51 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+15:11:51 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.049s active=24.2s
+15:11:52 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+15:11:52 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+15:11:52 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.003s active=24.2s
+15:11:53 fix     item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+15:11:53 fix     fixer.patched            applied        tests/test_worker.py::test_worker_finishes_before_assertion
+15:11:53 fix     item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=0.047s active=24.2s
+15:11:54 verify  bailiff.queue            ok             -
+15:11:54 fix     phase.advanced           verify         -
+15:11:54 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+15:11:59 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+15:11:59 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=5.085s active=29.3s
+15:12:00 verify  item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+15:12:05 verify  bailiff.verified         fixed_verified tests/test_worker.py::test_worker_finishes_before_assertion
+15:12:06 verify  item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=5.614s active=34.9s
+15:12:07 verify  phase.advanced           report         -
+15:12:07 report  phase.report.queued      queued         -
+15:12:07 report  item.claimed             running        item-f5602cb6f129
+15:12:07 report  item.finished            done           item-f5602cb6f129 elapsed=0.027s active=34.9s
+15:12:08 report  phase.advanced           done           -
+15:12:08 done    job.run.end              completed      -
+15:12:08 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-b85e86f09853
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-b85e86f09853 base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 22.5s
+
+15:20:46 scout   scout.enqueue            ok             -
+15:20:46 scout   job.started              started        -
+15:20:46 scout   job.run.begin            running        -
+15:20:46 scout   item.claimed             running        item-16f3baa03657
+15:20:46 scout   scout.run.start          started        item-16f3baa03657
+15:20:47 scout   scout.run.finish         failures       item-16f3baa03657
+15:20:47 scout   item.finished            done           item-16f3baa03657 elapsed=0.729s active=0.7s
+15:20:48 scout   item.claimed             running        item-6e54cf849bb7
+15:20:48 scout   scout.run.start          started        item-6e54cf849bb7
+15:20:48 scout   scout.run.finish         failures       item-6e54cf849bb7
+15:20:48 scout   item.finished            done           item-6e54cf849bb7 elapsed=0.547s active=1.3s
+15:20:49 scout   item.claimed             running        item-6fe600c62679
+15:20:49 scout   scout.run.start          started        item-6fe600c62679
+15:20:50 scout   scout.run.finish         failures       item-6fe600c62679
+15:20:50 scout   item.finished            done           item-6fe600c62679 elapsed=0.597s active=1.9s
+15:20:51 scout   item.claimed             running        item-84743ddf6558
+15:20:51 scout   scout.run.start          started        item-84743ddf6558
+15:20:51 scout   scout.run.finish         failures       item-84743ddf6558
+15:20:51 scout   item.finished            done           item-84743ddf6558 elapsed=0.546s active=2.4s
+15:20:52 scout   item.claimed             running        item-92c294a03a62
+15:20:52 scout   scout.run.start          started        item-92c294a03a62
+15:20:53 scout   scout.run.finish         failures       item-92c294a03a62
+15:20:53 scout   item.finished            done           item-92c294a03a62 elapsed=0.518s active=2.9s
+15:20:54 scout   item.claimed             running        item-f98a12d53073
+15:20:54 scout   scout.run.start          started        item-f98a12d53073
+15:20:55 scout   scout.run.finish         failures       item-f98a12d53073
+15:20:55 scout   item.finished            done           item-f98a12d53073 elapsed=0.61s active=3.5s
+15:20:56 scout   scout.classify.queue     ok             -
+15:20:56 scout   phase.advanced           judge          -
+15:20:56 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+15:21:02 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+15:21:02 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=6.812s active=10.4s
+15:21:03 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+15:21:10 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+15:21:10 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=6.581s active=16.9s
+15:21:11 judge   judge.queue.fixes        ok             -
+15:21:11 judge   phase.advanced           fix            -
+15:21:11 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+15:21:11 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+15:21:11 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.049s active=17.0s
+15:21:12 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+15:21:12 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+15:21:12 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.004s active=17.0s
+15:21:13 verify  bailiff.queue            ok             -
+15:21:13 fix     phase.advanced           verify         -
+15:21:13 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+15:21:18 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+15:21:18 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=5.48s active=22.5s
+15:21:19 verify  phase.advanced           report         -
+15:21:19 report  phase.report.queued      queued         -
+15:21:19 report  item.claimed             running        item-169f914c4525
+15:21:20 report  item.finished            done           item-169f914c4525 elapsed=0.032s active=22.5s
+15:21:21 report  phase.advanced           done           -
+15:21:21 done    job.run.end              completed      -
+15:21:21 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-13d935298ca6
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-13d935298ca6 base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 34.6s
+
+15:30:05 scout   scout.enqueue            ok             -
+15:30:05 scout   job.started              started        -
+15:30:05 scout   job.run.begin            running        -
+15:30:05 scout   item.claimed             running        item-3cab636f87c8
+15:30:05 scout   scout.run.start          started        item-3cab636f87c8
+15:30:05 scout   scout.run.finish         failures       item-3cab636f87c8
+15:30:05 scout   item.finished            done           item-3cab636f87c8 elapsed=0.639s active=0.6s
+15:30:06 scout   item.claimed             running        item-50cbb2894321
+15:30:06 scout   scout.run.start          started        item-50cbb2894321
+15:30:07 scout   scout.run.finish         failures       item-50cbb2894321
+15:30:07 scout   item.finished            done           item-50cbb2894321 elapsed=0.556s active=1.2s
+15:30:08 scout   item.claimed             running        item-43776fa382e2
+15:30:08 scout   scout.run.start          started        item-43776fa382e2
+15:30:08 scout   scout.run.finish         failures       item-43776fa382e2
+15:30:08 scout   item.finished            done           item-43776fa382e2 elapsed=0.545s active=1.7s
+15:30:09 scout   item.claimed             running        item-cbd6f61b7f71
+15:30:09 scout   scout.run.start          started        item-cbd6f61b7f71
+15:30:10 scout   scout.run.finish         failures       item-cbd6f61b7f71
+15:30:10 scout   item.finished            done           item-cbd6f61b7f71 elapsed=0.618s active=2.4s
+15:30:11 scout   item.claimed             running        item-8b6fad8a77bf
+15:30:11 scout   scout.run.start          started        item-8b6fad8a77bf
+15:30:11 scout   scout.run.finish         failures       item-8b6fad8a77bf
+15:30:11 scout   item.finished            done           item-8b6fad8a77bf elapsed=0.486s active=2.8s
+15:30:12 scout   item.claimed             running        item-057f655024ba
+15:30:12 scout   scout.run.start          started        item-057f655024ba
+15:30:13 scout   scout.run.finish         failures       item-057f655024ba
+15:30:13 scout   item.finished            done           item-057f655024ba elapsed=0.489s active=3.3s
+15:30:14 scout   scout.classify.queue     ok             -
+15:30:14 scout   phase.advanced           judge          -
+15:30:14 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+15:30:21 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+15:30:21 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=7.282s active=10.6s
+15:30:22 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+15:30:29 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+15:30:29 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=6.719s active=17.3s
+15:30:30 judge   item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+15:30:36 judge   judge.classified         flaky          tests/test_worker.py::test_worker_finishes_before_assertion
+15:30:36 judge   item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=6.475s active=23.8s
+15:30:37 judge   judge.queue.fixes        ok             -
+15:30:37 judge   phase.advanced           fix            -
+15:30:37 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+15:30:37 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+15:30:37 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.049s active=23.9s
+15:30:38 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+15:30:38 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+15:30:38 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.003s active=23.9s
+15:30:39 fix     item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+15:30:40 fix     fixer.patched            applied        tests/test_worker.py::test_worker_finishes_before_assertion
+15:30:40 fix     item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=0.085s active=23.9s
+15:30:41 verify  bailiff.queue            ok             -
+15:30:41 fix     phase.advanced           verify         -
+15:30:41 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+15:30:46 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+15:30:46 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=5.364s active=29.3s
+15:30:47 verify  item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+15:30:52 verify  bailiff.verified         fixed_verified tests/test_worker.py::test_worker_finishes_before_assertion
+15:30:52 verify  item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=5.272s active=34.6s
+15:30:53 verify  phase.advanced           report         -
+15:30:53 report  phase.report.queued      queued         -
+15:30:53 report  item.claimed             running        item-977e2e2589a6
+15:30:53 report  item.finished            done           item-977e2e2589a6 elapsed=0.025s active=34.6s
+15:30:54 report  phase.advanced           done           -
+15:30:54 done    job.run.end              completed      -
+15:30:54 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-347465a5b651
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-347465a5b651 base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 32.0s
+
+15:48:51 scout   scout.enqueue            ok             -
+15:48:51 scout   job.started              started        -
+15:48:51 scout   job.run.begin            running        -
+15:48:51 scout   item.claimed             running        item-5f76f1b04429
+15:48:51 scout   scout.run.start          started        item-5f76f1b04429
+15:48:52 scout   scout.run.finish         clean          item-5f76f1b04429
+15:48:52 scout   item.finished            done           item-5f76f1b04429 elapsed=0.63s active=0.6s
+15:48:53 scout   item.claimed             running        item-5c5b3611d26b
+15:48:53 scout   scout.run.start          started        item-5c5b3611d26b
+15:48:53 scout   scout.run.finish         failures       item-5c5b3611d26b
+15:48:53 scout   item.finished            done           item-5c5b3611d26b elapsed=0.509s active=1.1s
+15:48:54 scout   item.claimed             running        item-4d7e0bc21b92
+15:48:54 scout   scout.run.start          started        item-4d7e0bc21b92
+15:48:55 scout   scout.run.finish         failures       item-4d7e0bc21b92
+15:48:55 scout   item.finished            done           item-4d7e0bc21b92 elapsed=0.489s active=1.6s
+15:48:56 scout   item.claimed             running        item-ed8a5a3247ca
+15:48:56 scout   scout.run.start          started        item-ed8a5a3247ca
+15:48:56 scout   scout.run.finish         failures       item-ed8a5a3247ca
+15:48:56 scout   item.finished            done           item-ed8a5a3247ca elapsed=0.539s active=2.2s
+15:48:57 scout   item.claimed             running        item-694365945ce0
+15:48:57 scout   scout.run.start          started        item-694365945ce0
+15:48:58 scout   scout.run.finish         failures       item-694365945ce0
+15:48:58 scout   item.finished            done           item-694365945ce0 elapsed=0.506s active=2.7s
+15:48:59 scout   item.claimed             running        item-10b8a34b4bd1
+15:48:59 scout   scout.run.start          started        item-10b8a34b4bd1
+15:48:59 scout   scout.run.finish         failures       item-10b8a34b4bd1
+15:48:59 scout   item.finished            done           item-10b8a34b4bd1 elapsed=0.467s active=3.1s
+15:49:00 scout   scout.classify.queue     ok             -
+15:49:00 scout   phase.advanced           judge          -
+15:49:00 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+15:49:07 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+15:49:07 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=6.427s active=9.6s
+15:49:08 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+15:49:14 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+15:49:14 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=6.067s active=15.6s
+15:49:15 judge   item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+15:49:21 judge   judge.classified         flaky          tests/test_worker.py::test_worker_finishes_before_assertion
+15:49:21 judge   item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=6.138s active=21.8s
+15:49:22 judge   judge.queue.fixes        ok             -
+15:49:22 judge   phase.advanced           fix            -
+15:49:22 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+15:49:22 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+15:49:22 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.044s active=21.8s
+15:49:23 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+15:49:23 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+15:49:23 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.004s active=21.8s
+15:49:24 fix     item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+15:49:24 fix     fixer.patched            applied        tests/test_worker.py::test_worker_finishes_before_assertion
+15:49:24 fix     item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=0.038s active=21.9s
+15:49:25 verify  bailiff.queue            ok             -
+15:49:25 fix     phase.advanced           verify         -
+15:49:25 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+15:49:30 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+15:49:30 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=4.752s active=26.6s
+15:49:31 verify  item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+15:49:36 verify  bailiff.verified         fixed_verified tests/test_worker.py::test_worker_finishes_before_assertion
+15:49:36 verify  item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=5.383s active=32.0s
+15:49:37 verify  phase.advanced           report         -
+15:49:37 report  phase.report.queued      queued         -
+15:49:37 report  item.claimed             running        item-367c692ad2e2
+15:49:37 report  item.finished            done           item-367c692ad2e2 elapsed=0.028s active=32.0s
+15:49:38 report  phase.advanced           done           -
+15:49:38 done    job.run.end              completed      -
+15:49:38 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-914d06cc515e
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-914d06cc515e base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 33.2s
+
+16:07:26 scout   scout.enqueue            ok             -
+16:07:26 scout   job.started              started        -
+16:07:26 scout   job.run.begin            running        -
+16:07:26 scout   item.claimed             running        item-cc773fec6769
+16:07:26 scout   scout.run.start          started        item-cc773fec6769
+16:07:27 scout   scout.run.finish         failures       item-cc773fec6769
+16:07:27 scout   item.finished            done           item-cc773fec6769 elapsed=0.689s active=0.7s
+16:07:28 scout   item.claimed             running        item-cfea9a043b86
+16:07:28 scout   scout.run.start          started        item-cfea9a043b86
+16:07:28 scout   scout.run.finish         failures       item-cfea9a043b86
+16:07:28 scout   item.finished            done           item-cfea9a043b86 elapsed=0.508s active=1.2s
+16:07:29 scout   item.claimed             running        item-66633ce959de
+16:07:29 scout   scout.run.start          started        item-66633ce959de
+16:07:30 scout   scout.run.finish         failures       item-66633ce959de
+16:07:30 scout   item.finished            done           item-66633ce959de elapsed=0.478s active=1.7s
+16:07:31 scout   item.claimed             running        item-e4372d66f656
+16:07:31 scout   scout.run.start          started        item-e4372d66f656
+16:07:31 scout   scout.run.finish         failures       item-e4372d66f656
+16:07:31 scout   item.finished            done           item-e4372d66f656 elapsed=0.464s active=2.1s
+16:07:32 scout   item.claimed             running        item-f0c83a00ed1e
+16:07:32 scout   scout.run.start          started        item-f0c83a00ed1e
+16:07:33 scout   scout.run.finish         failures       item-f0c83a00ed1e
+16:07:33 scout   item.finished            done           item-f0c83a00ed1e elapsed=0.486s active=2.6s
+16:07:34 scout   item.claimed             running        item-8b717e64a31e
+16:07:34 scout   scout.run.start          started        item-8b717e64a31e
+16:07:34 scout   scout.run.finish         failures       item-8b717e64a31e
+16:07:34 scout   item.finished            done           item-8b717e64a31e elapsed=0.503s active=3.1s
+16:07:35 scout   scout.classify.queue     ok             -
+16:07:35 scout   phase.advanced           judge          -
+16:07:35 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+16:07:41 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+16:07:41 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=6.047s active=9.2s
+16:07:42 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+16:07:49 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+16:07:49 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=6.728s active=15.9s
+16:07:50 judge   item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+16:07:57 judge   judge.classified         flaky          tests/test_worker.py::test_worker_finishes_before_assertion
+16:07:57 judge   item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=6.422s active=22.3s
+16:07:58 judge   judge.queue.fixes        ok             -
+16:07:58 judge   phase.advanced           fix            -
+16:07:58 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+16:07:58 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+16:07:58 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.045s active=22.4s
+16:07:59 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+16:07:59 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+16:07:59 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.003s active=22.4s
+16:08:00 fix     item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+16:08:00 fix     fixer.patched            applied        tests/test_worker.py::test_worker_finishes_before_assertion
+16:08:00 fix     item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=0.045s active=22.4s
+16:08:01 verify  bailiff.queue            ok             -
+16:08:01 fix     phase.advanced           verify         -
+16:08:01 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+16:08:06 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+16:08:06 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=5.174s active=27.6s
+16:08:07 verify  item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+16:08:12 verify  bailiff.verified         fixed_verified tests/test_worker.py::test_worker_finishes_before_assertion
+16:08:12 verify  item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=5.531s active=33.1s
+16:08:13 verify  phase.advanced           report         -
+16:08:13 report  phase.report.queued      queued         -
+16:08:13 report  item.claimed             running        item-ca73a3b3f20e
+16:08:13 report  item.finished            done           item-ca73a3b3f20e elapsed=0.029s active=33.2s
+16:08:14 report  phase.advanced           done           -
+16:08:14 done    job.run.end              completed      -
+16:08:14 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-1bb0a70d5d92
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-1bb0a70d5d92 base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 31.9s
+
+16:16:44 scout   scout.enqueue            ok             -
+16:16:44 scout   job.started              started        -
+16:16:44 scout   job.run.begin            running        -
+16:16:44 scout   item.claimed             running        item-46146a2d5df8
+16:16:44 scout   scout.run.start          started        item-46146a2d5df8
+16:16:44 scout   scout.run.finish         failures       item-46146a2d5df8
+16:16:44 scout   item.finished            done           item-46146a2d5df8 elapsed=0.616s active=0.6s
+16:16:45 scout   item.claimed             running        item-e26975b97cd8
+16:16:45 scout   scout.run.start          started        item-e26975b97cd8
+16:16:46 scout   scout.run.finish         failures       item-e26975b97cd8
+16:16:46 scout   item.finished            done           item-e26975b97cd8 elapsed=0.472s active=1.1s
+16:16:47 scout   item.claimed             running        item-2e1b8ff505b7
+16:16:47 scout   scout.run.start          started        item-2e1b8ff505b7
+16:16:47 scout   scout.run.finish         failures       item-2e1b8ff505b7
+16:16:47 scout   item.finished            done           item-2e1b8ff505b7 elapsed=0.571s active=1.7s
+16:16:48 scout   item.claimed             running        item-8a33e820a96d
+16:16:48 scout   scout.run.start          started        item-8a33e820a96d
+16:16:49 scout   scout.run.finish         failures       item-8a33e820a96d
+16:16:49 scout   item.finished            done           item-8a33e820a96d elapsed=0.58s active=2.2s
+16:16:50 scout   item.claimed             running        item-e9d32b59681d
+16:16:50 scout   scout.run.start          started        item-e9d32b59681d
+16:16:50 scout   scout.run.finish         failures       item-e9d32b59681d
+16:16:50 scout   item.finished            done           item-e9d32b59681d elapsed=0.458s active=2.7s
+16:16:51 scout   item.claimed             running        item-aca9c45d6edd
+16:16:51 scout   scout.run.start          started        item-aca9c45d6edd
+16:16:52 scout   scout.run.finish         clean          item-aca9c45d6edd
+16:16:52 scout   item.finished            done           item-aca9c45d6edd elapsed=0.419s active=3.1s
+16:16:53 scout   scout.classify.queue     ok             -
+16:16:53 scout   phase.advanced           judge          -
+16:16:53 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+16:16:59 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+16:16:59 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=6.067s active=9.2s
+16:17:00 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+16:17:06 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+16:17:06 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=6.002s active=15.2s
+16:17:07 judge   item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+16:17:13 judge   judge.classified         flaky          tests/test_worker.py::test_worker_finishes_before_assertion
+16:17:13 judge   item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=5.874s active=21.1s
+16:17:14 judge   judge.queue.fixes        ok             -
+16:17:14 judge   phase.advanced           fix            -
+16:17:14 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+16:17:14 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+16:17:14 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.041s active=21.1s
+16:17:15 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+16:17:15 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+16:17:15 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.004s active=21.1s
+16:17:16 fix     item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+16:17:16 fix     fixer.patched            applied        tests/test_worker.py::test_worker_finishes_before_assertion
+16:17:16 fix     item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=0.041s active=21.1s
+16:17:17 verify  bailiff.queue            ok             -
+16:17:17 fix     phase.advanced           verify         -
+16:17:17 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+16:17:22 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+16:17:22 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=5.229s active=26.4s
+16:17:23 verify  item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+16:17:29 verify  bailiff.verified         fixed_verified tests/test_worker.py::test_worker_finishes_before_assertion
+16:17:29 verify  item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=5.545s active=31.9s
+16:17:30 verify  phase.advanced           report         -
+16:17:30 report  phase.report.queued      queued         -
+16:17:30 report  item.claimed             running        item-3db7439899d8
+16:17:30 report  item.finished            done           item-3db7439899d8 elapsed=0.029s active=31.9s
+16:17:31 report  phase.advanced           done           -
+16:17:31 done    job.run.end              completed      -
+16:17:31 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-7d4f4351f84c
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-7d4f4351f84c base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 33.3s
+
+16:35:30 scout   scout.enqueue            ok             -
+16:35:30 scout   job.started              started        -
+16:35:30 scout   job.run.begin            running        -
+16:35:30 scout   item.claimed             running        item-773d1a70cd8f
+16:35:30 scout   scout.run.start          started        item-773d1a70cd8f
+16:35:30 scout   scout.run.finish         failures       item-773d1a70cd8f
+16:35:30 scout   item.finished            done           item-773d1a70cd8f elapsed=0.59s active=0.6s
+16:35:31 scout   item.claimed             running        item-3e77fb7df25b
+16:35:31 scout   scout.run.start          started        item-3e77fb7df25b
+16:35:32 scout   scout.run.finish         failures       item-3e77fb7df25b
+16:35:32 scout   item.finished            done           item-3e77fb7df25b elapsed=0.542s active=1.1s
+16:35:33 scout   item.claimed             running        item-0d6dbb4787cd
+16:35:33 scout   scout.run.start          started        item-0d6dbb4787cd
+16:35:34 scout   scout.run.finish         failures       item-0d6dbb4787cd
+16:35:34 scout   item.finished            done           item-0d6dbb4787cd elapsed=0.673s active=1.8s
+16:35:35 scout   item.claimed             running        item-e5fffdfbe64f
+16:35:35 scout   scout.run.start          started        item-e5fffdfbe64f
+16:35:35 scout   scout.run.finish         failures       item-e5fffdfbe64f
+16:35:35 scout   item.finished            done           item-e5fffdfbe64f elapsed=0.495s active=2.3s
+16:35:36 scout   item.claimed             running        item-08af313bcbae
+16:35:36 scout   scout.run.start          started        item-08af313bcbae
+16:35:37 scout   scout.run.finish         failures       item-08af313bcbae
+16:35:37 scout   item.finished            done           item-08af313bcbae elapsed=0.491s active=2.8s
+16:35:38 scout   item.claimed             running        item-c94118ed55c2
+16:35:38 scout   scout.run.start          started        item-c94118ed55c2
+16:35:38 scout   scout.run.finish         failures       item-c94118ed55c2
+16:35:38 scout   item.finished            done           item-c94118ed55c2 elapsed=0.476s active=3.3s
+16:35:39 scout   scout.classify.queue     ok             -
+16:35:39 scout   phase.advanced           judge          -
+16:35:39 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+16:35:45 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+16:35:45 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=6.028s active=9.3s
+16:35:46 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+16:35:52 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+16:35:52 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=6.34s active=15.6s
+16:35:53 judge   item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+16:36:00 judge   judge.classified         flaky          tests/test_worker.py::test_worker_finishes_before_assertion
+16:36:00 judge   item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=6.458s active=22.1s
+16:36:01 judge   judge.queue.fixes        ok             -
+16:36:01 judge   phase.advanced           fix            -
+16:36:01 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+16:36:01 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+16:36:01 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.054s active=22.1s
+16:36:02 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+16:36:02 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+16:36:02 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.003s active=22.2s
+16:36:03 fix     item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+16:36:03 fix     fixer.patched            applied        tests/test_worker.py::test_worker_finishes_before_assertion
+16:36:03 fix     item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=0.057s active=22.2s
+16:36:04 verify  bailiff.queue            ok             -
+16:36:04 fix     phase.advanced           verify         -
+16:36:04 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+16:36:09 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+16:36:09 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=5.393s active=27.6s
+16:36:10 verify  item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+16:36:16 verify  bailiff.verified         fixed_verified tests/test_worker.py::test_worker_finishes_before_assertion
+16:36:16 verify  item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=5.654s active=33.3s
+16:36:17 verify  phase.advanced           report         -
+16:36:17 report  phase.report.queued      queued         -
+16:36:17 report  item.claimed             running        item-3711934ddf36
+16:36:17 report  item.finished            done           item-3711934ddf36 elapsed=0.027s active=33.3s
+16:36:18 report  phase.advanced           done           -
+16:36:18 done    job.run.end              completed      -
+16:36:18 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-dea19fe9ddd6
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-dea19fe9ddd6 base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 30.4s
+
+16:44:49 scout   scout.enqueue            ok             -
+16:44:49 scout   job.started              started        -
+16:44:49 scout   job.run.begin            running        -
+16:44:49 scout   item.claimed             running        item-265b6c78b808
+16:44:49 scout   scout.run.start          started        item-265b6c78b808
+16:44:49 scout   scout.run.finish         failures       item-265b6c78b808
+16:44:49 scout   item.finished            done           item-265b6c78b808 elapsed=0.563s active=0.6s
+16:44:50 scout   item.claimed             running        item-2007f34b4f06
+16:44:50 scout   scout.run.start          started        item-2007f34b4f06
+16:44:51 scout   scout.run.finish         failures       item-2007f34b4f06
+16:44:51 scout   item.finished            done           item-2007f34b4f06 elapsed=0.531s active=1.1s
+16:44:52 scout   item.claimed             running        item-248982ef4105
+16:44:52 scout   scout.run.start          started        item-248982ef4105
+16:44:52 scout   scout.run.finish         failures       item-248982ef4105
+16:44:52 scout   item.finished            done           item-248982ef4105 elapsed=0.474s active=1.6s
+16:44:53 scout   item.claimed             running        item-e561e32b6b99
+16:44:53 scout   scout.run.start          started        item-e561e32b6b99
+16:44:54 scout   scout.run.finish         failures       item-e561e32b6b99
+16:44:54 scout   item.finished            done           item-e561e32b6b99 elapsed=0.488s active=2.1s
+16:44:55 scout   item.claimed             running        item-16c0b8206011
+16:44:55 scout   scout.run.start          started        item-16c0b8206011
+16:44:55 scout   scout.run.finish         failures       item-16c0b8206011
+16:44:55 scout   item.finished            done           item-16c0b8206011 elapsed=0.497s active=2.6s
+16:44:56 scout   item.claimed             running        item-3c81b724cdb5
+16:44:56 scout   scout.run.start          started        item-3c81b724cdb5
+16:44:57 scout   scout.run.finish         failures       item-3c81b724cdb5
+16:44:57 scout   item.finished            done           item-3c81b724cdb5 elapsed=0.471s active=3.0s
+16:44:58 scout   scout.classify.queue     ok             -
+16:44:58 scout   phase.advanced           judge          -
+16:44:58 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+16:45:04 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+16:45:04 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=5.859s active=8.9s
+16:45:05 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+16:45:10 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+16:45:10 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=5.744s active=14.6s
+16:45:11 judge   item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+16:45:17 judge   judge.classified         flaky          tests/test_worker.py::test_worker_finishes_before_assertion
+16:45:17 judge   item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=5.809s active=20.4s
+16:45:18 judge   judge.queue.fixes        ok             -
+16:45:18 judge   phase.advanced           fix            -
+16:45:18 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+16:45:18 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+16:45:18 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.039s active=20.5s
+16:45:19 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+16:45:19 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+16:45:19 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.003s active=20.5s
+16:45:20 fix     item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+16:45:20 fix     fixer.patched            applied        tests/test_worker.py::test_worker_finishes_before_assertion
+16:45:20 fix     item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=0.043s active=20.5s
+16:45:21 verify  bailiff.queue            ok             -
+16:45:21 fix     phase.advanced           verify         -
+16:45:21 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+16:45:26 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+16:45:26 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=4.896s active=25.4s
+16:45:27 verify  item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+16:45:32 verify  bailiff.verified         fixed_verified tests/test_worker.py::test_worker_finishes_before_assertion
+16:45:32 verify  item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=4.912s active=30.3s
+16:45:33 verify  phase.advanced           report         -
+16:45:33 report  phase.report.queued      queued         -
+16:45:33 report  item.claimed             running        item-88bd941311bc
+16:45:33 report  item.finished            done           item-88bd941311bc elapsed=0.024s active=30.4s
+16:45:34 report  phase.advanced           done           -
+16:45:34 done    job.run.end              completed      -
+16:45:34 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-ac9edce5c19e
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-ac9edce5c19e base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 21.5s
+
+16:54:11 scout   scout.enqueue            ok             -
+16:54:11 scout   job.started              started        -
+16:54:11 scout   job.run.begin            running        -
+16:54:11 scout   item.claimed             running        item-0c3c63d10147
+16:54:11 scout   scout.run.start          started        item-0c3c63d10147
+16:54:12 scout   scout.run.finish         failures       item-0c3c63d10147
+16:54:12 scout   item.finished            done           item-0c3c63d10147 elapsed=0.608s active=0.6s
+16:54:13 scout   item.claimed             running        item-2a544e47d4c7
+16:54:13 scout   scout.run.start          started        item-2a544e47d4c7
+16:54:13 scout   scout.run.finish         failures       item-2a544e47d4c7
+16:54:13 scout   item.finished            done           item-2a544e47d4c7 elapsed=0.493s active=1.1s
+16:54:14 scout   item.claimed             running        item-972407f200e4
+16:54:14 scout   scout.run.start          started        item-972407f200e4
+16:54:15 scout   scout.run.finish         failures       item-972407f200e4
+16:54:15 scout   item.finished            done           item-972407f200e4 elapsed=0.489s active=1.6s
+16:54:16 scout   item.claimed             running        item-7fb4a05fa509
+16:54:16 scout   scout.run.start          started        item-7fb4a05fa509
+16:54:16 scout   scout.run.finish         failures       item-7fb4a05fa509
+16:54:16 scout   item.finished            done           item-7fb4a05fa509 elapsed=0.531s active=2.1s
+16:54:17 scout   item.claimed             running        item-27dae45da032
+16:54:17 scout   scout.run.start          started        item-27dae45da032
+16:54:18 scout   scout.run.finish         failures       item-27dae45da032
+16:54:18 scout   item.finished            done           item-27dae45da032 elapsed=0.553s active=2.7s
+16:54:19 scout   item.claimed             running        item-9fa518c4ac2b
+16:54:19 scout   scout.run.start          started        item-9fa518c4ac2b
+16:54:19 scout   scout.run.finish         failures       item-9fa518c4ac2b
+16:54:19 scout   item.finished            done           item-9fa518c4ac2b elapsed=0.494s active=3.2s
+16:54:20 scout   scout.classify.queue     ok             -
+16:54:20 scout   phase.advanced           judge          -
+16:54:20 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+16:54:27 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+16:54:27 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=7.047s active=10.2s
+16:54:28 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+16:54:34 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+16:54:34 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=6.114s active=16.3s
+16:54:35 judge   judge.queue.fixes        ok             -
+16:54:35 judge   phase.advanced           fix            -
+16:54:35 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+16:54:35 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+16:54:35 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.048s active=16.4s
+16:54:37 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+16:54:37 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+16:54:37 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.004s active=16.4s
+16:54:38 verify  bailiff.queue            ok             -
+16:54:38 fix     phase.advanced           verify         -
+16:54:38 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+16:54:43 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+16:54:43 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=5.064s active=21.4s
+16:54:44 verify  phase.advanced           report         -
+16:54:44 report  phase.report.queued      queued         -
+16:54:44 report  item.claimed             running        item-34e8aab9a041
+16:54:44 report  item.finished            done           item-34e8aab9a041 elapsed=0.031s active=21.5s
+16:54:45 report  phase.advanced           done           -
+16:54:45 done    job.run.end              completed      -
+16:54:45 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-71bbd0a68b32
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-71bbd0a68b32 base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 35.1s
+
+17:03:34 scout   scout.enqueue            ok             -
+17:03:34 scout   job.started              started        -
+17:03:34 scout   job.run.begin            running        -
+17:03:34 scout   item.claimed             running        item-8d53183ad9c7
+17:03:34 scout   scout.run.start          started        item-8d53183ad9c7
+17:03:35 scout   scout.run.finish         failures       item-8d53183ad9c7
+17:03:35 scout   item.finished            done           item-8d53183ad9c7 elapsed=0.776s active=0.8s
+17:03:36 scout   item.claimed             running        item-a1db0205c907
+17:03:36 scout   scout.run.start          started        item-a1db0205c907
+17:03:36 scout   scout.run.finish         failures       item-a1db0205c907
+17:03:36 scout   item.finished            done           item-a1db0205c907 elapsed=0.651s active=1.4s
+17:03:37 scout   item.claimed             running        item-c4087440dc1d
+17:03:37 scout   scout.run.start          started        item-c4087440dc1d
+17:03:38 scout   scout.run.finish         failures       item-c4087440dc1d
+17:03:38 scout   item.finished            done           item-c4087440dc1d elapsed=0.635s active=2.1s
+17:03:39 scout   item.claimed             running        item-5c5087bb8828
+17:03:39 scout   scout.run.start          started        item-5c5087bb8828
+17:03:40 scout   scout.run.finish         failures       item-5c5087bb8828
+17:03:40 scout   item.finished            done           item-5c5087bb8828 elapsed=0.732s active=2.8s
+17:03:41 scout   item.claimed             running        item-e3d2a465237d
+17:03:41 scout   scout.run.start          started        item-e3d2a465237d
+17:03:41 scout   scout.run.finish         failures       item-e3d2a465237d
+17:03:41 scout   item.finished            done           item-e3d2a465237d elapsed=0.499s active=3.3s
+17:03:42 scout   item.claimed             running        item-506fca5f6bff
+17:03:42 scout   scout.run.start          started        item-506fca5f6bff
+17:03:43 scout   scout.run.finish         failures       item-506fca5f6bff
+17:03:43 scout   item.finished            done           item-506fca5f6bff elapsed=0.526s active=3.8s
+17:03:44 scout   scout.classify.queue     ok             -
+17:03:44 scout   phase.advanced           judge          -
+17:03:44 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+17:03:50 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+17:03:50 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=6.153s active=10.0s
+17:03:51 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+17:03:57 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+17:03:57 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=6.445s active=16.4s
+17:03:58 judge   item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+17:04:05 judge   judge.classified         flaky          tests/test_worker.py::test_worker_finishes_before_assertion
+17:04:05 judge   item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=6.919s active=23.3s
+17:04:06 judge   judge.queue.fixes        ok             -
+17:04:06 judge   phase.advanced           fix            -
+17:04:06 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+17:04:06 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+17:04:06 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.044s active=23.4s
+17:04:07 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+17:04:07 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+17:04:07 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.006s active=23.4s
+17:04:08 fix     item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+17:04:08 fix     fixer.patched            applied        tests/test_worker.py::test_worker_finishes_before_assertion
+17:04:08 fix     item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=0.052s active=23.4s
+17:04:09 verify  bailiff.queue            ok             -
+17:04:09 fix     phase.advanced           verify         -
+17:04:09 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+17:04:15 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+17:04:15 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=5.464s active=28.9s
+17:04:16 verify  item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+17:04:22 verify  bailiff.verified         fixed_verified tests/test_worker.py::test_worker_finishes_before_assertion
+17:04:22 verify  item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=6.189s active=35.1s
+17:04:23 verify  phase.advanced           report         -
+17:04:23 report  phase.report.queued      queued         -
+17:04:23 report  item.claimed             running        item-a9a9f77a4ff0
+17:04:23 report  item.finished            done           item-a9a9f77a4ff0 elapsed=0.028s active=35.1s
+17:04:24 report  phase.advanced           done           -
+17:04:24 done    job.run.end              completed      -
+17:04:24 done    omega.trace_bundle       written        -
+
+# Night Court run log, job job-251e9f3cece2
+# repo /workspace/night-court-fresh/.nightcourt/demo-repo branch nightcourt/job-job-251e9f3cece2 base 08b6f7916d63
+# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)
+# status completed phase done active 31.1s
+
+17:12:53 scout   scout.enqueue            ok             -
+17:12:53 scout   job.started              started        -
+17:12:53 scout   job.run.begin            running        -
+17:12:53 scout   item.claimed             running        item-75b139b9f283
+17:12:53 scout   scout.run.start          started        item-75b139b9f283
+17:12:54 scout   scout.run.finish         failures       item-75b139b9f283
+17:12:54 scout   item.finished            done           item-75b139b9f283 elapsed=0.585s active=0.6s
+17:12:55 scout   item.claimed             running        item-707b223f00ef
+17:12:55 scout   scout.run.start          started        item-707b223f00ef
+17:12:55 scout   scout.run.finish         failures       item-707b223f00ef
+17:12:55 scout   item.finished            done           item-707b223f00ef elapsed=0.461s active=1.0s
+17:12:56 scout   item.claimed             running        item-f9cdccd3d9ec
+17:12:56 scout   scout.run.start          started        item-f9cdccd3d9ec
+17:12:57 scout   scout.run.finish         failures       item-f9cdccd3d9ec
+17:12:57 scout   item.finished            done           item-f9cdccd3d9ec elapsed=0.524s active=1.6s
+17:12:58 scout   item.claimed             running        item-ffaad2ae0ef4
+17:12:58 scout   scout.run.start          started        item-ffaad2ae0ef4
+17:12:58 scout   scout.run.finish         failures       item-ffaad2ae0ef4
+17:12:58 scout   item.finished            done           item-ffaad2ae0ef4 elapsed=0.505s active=2.1s
+17:12:59 scout   item.claimed             running        item-fbd01cab5798
+17:12:59 scout   scout.run.start          started        item-fbd01cab5798
+17:13:00 scout   scout.run.finish         failures       item-fbd01cab5798
+17:13:00 scout   item.finished            done           item-fbd01cab5798 elapsed=0.443s active=2.5s
+17:13:01 scout   item.claimed             running        item-8f421cf8a6fb
+17:13:01 scout   scout.run.start          started        item-8f421cf8a6fb
+17:13:01 scout   scout.run.finish         clean          item-8f421cf8a6fb
+17:13:01 scout   item.finished            done           item-8f421cf8a6fb elapsed=0.461s active=3.0s
+17:13:02 scout   scout.classify.queue     ok             -
+17:13:02 scout   phase.advanced           judge          -
+17:13:02 judge   item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+17:13:08 judge   judge.classified         flaky          tests/test_counter.py::test_increment_starts_at_one
+17:13:08 judge   item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=6.264s active=9.2s
+17:13:09 judge   item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+17:13:15 judge   judge.classified         real_bug       tests/test_pricing.py::test_discount_rounds_half_up
+17:13:15 judge   item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=5.829s active=15.1s
+17:13:16 judge   item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+17:13:22 judge   judge.classified         flaky          tests/test_worker.py::test_worker_finishes_before_assertion
+17:13:22 judge   item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=5.906s active=21.0s
+17:13:23 judge   judge.queue.fixes        ok             -
+17:13:23 judge   phase.advanced           fix            -
+17:13:23 fix     item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+17:13:23 fix     fixer.patched            applied        tests/test_counter.py::test_increment_starts_at_one
+17:13:23 fix     item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=0.042s active=21.0s
+17:13:24 fix     item.claimed             running        tests/test_pricing.py::test_discount_rounds_half_up
+17:13:24 fix     fixer.skipped            real_bug_flagged tests/test_pricing.py::test_discount_rounds_half_up
+17:13:24 fix     item.finished            done           tests/test_pricing.py::test_discount_rounds_half_up elapsed=0.003s active=21.0s
+17:13:25 fix     item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+17:13:25 fix     fixer.patched            applied        tests/test_worker.py::test_worker_finishes_before_assertion
+17:13:25 fix     item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=0.039s active=21.1s
+17:13:26 verify  bailiff.queue            ok             -
+17:13:26 fix     phase.advanced           verify         -
+17:13:26 verify  item.claimed             running        tests/test_counter.py::test_increment_starts_at_one
+17:13:31 verify  bailiff.verified         fixed_verified tests/test_counter.py::test_increment_starts_at_one
+17:13:31 verify  item.finished            done           tests/test_counter.py::test_increment_starts_at_one elapsed=4.851s active=25.9s
+17:13:32 verify  item.claimed             running        tests/test_worker.py::test_worker_finishes_before_assertion
+17:13:37 verify  bailiff.verified         fixed_verified tests/test_worker.py::test_worker_finishes_before_assertion
+17:13:37 verify  item.finished            done           tests/test_worker.py::test_worker_finishes_before_assertion elapsed=5.166s active=31.1s
+17:13:38 verify  phase.advanced           report         -
+17:13:38 report  phase.report.queued      queued         -
+17:13:38 report  item.claimed             running        item-6c3a6cad1d7d
+17:13:38 report  item.finished            done           item-6c3a6cad1d7d elapsed=0.025s active=31.1s
+17:13:39 report  phase.advanced           done           -
+17:13:39 done    job.run.end              completed      -
+17:13:39 done    omega.trace_bundle       written        -
