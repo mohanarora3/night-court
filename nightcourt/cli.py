@@ -52,6 +52,9 @@ def cmd_fixture_init(args) -> int:
         return 1
     if os.path.exists(target) and args.force:
         shutil.rmtree(target)
+    elif os.path.exists(target) and not os.listdir(target):
+        # An empty leftover directory (an interrupted copy) is replaced, not an error.
+        os.rmdir(target)
     shutil.copytree(FIXTURE_SRC, target)
     for cmd in (
         ["git", "init", "-q", "-b", "main"],
@@ -151,8 +154,9 @@ def cmd_report(args) -> int:
 def cmd_export_log(args) -> int:
     config = load_config(args.config)
     store = _store(config)
-    path = export_run_log(store, args.job_id, args.out)
-    print(path)
+    result = export_run_log(store, args.job_id, args.out, append=args.append,
+                            since_id=args.since_id)
+    print(json.dumps(result, sort_keys=True))
     return 0
 
 
@@ -226,6 +230,8 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("export-log", help="write a plain timestamped run log")
     p.add_argument("job_id")
     p.add_argument("--out", default="runs/night-shift.log")
+    p.add_argument("--append", action="store_true")
+    p.add_argument("--since-id", type=int, default=0)
     p.set_defaults(func=cmd_export_log)
 
     p = sub.add_parser("list", help="recent jobs")
