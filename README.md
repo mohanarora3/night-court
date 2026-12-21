@@ -21,7 +21,7 @@ hackathon (17–23 December 2026, closes Wed 23 Dec 11:59 PM IST).
 | Durable queue, kill and resume | **works**, proven by `scripts/demo_kill_resume.sh` |
 | Four agent roles with conservative classification | **works**, 41 automated tests |
 | Public GitHub repo | **published**: https://github.com/mohanarora3/night-court, CI green on main |
-| SonarQube quality gate green on main | **passed** on main, read from SonarQube Cloud (`mohanarora3_night-court`). It is a new-code gate: 0 new issues. The project as a whole still carries 1 reliability and 1 maintainability issue and 37.3% coverage |
+| SonarQube quality gate green on main | **passed** on main, read from SonarQube Cloud (`mohanarora3_night-court`): all six conditions OK, new-code coverage 83.3%. It is a new-code gate, so it says nothing about the rest of the project, which still carries 1 reliability and 1 maintainability issue and 47.8% coverage |
 | Unattended six-hour Omega run + timestamped log | **done, with one caveat**: 11:16:32–17:16:32 IST, 27 jobs, 1,765 test runs, 49 `flaky`, 27 `real_bug`, 49 patches verified, 1,940-line log in `runs/omega-night-shift.log`. It was not one uninterrupted process (12 restarts, each resumed from durable state); see below |
 | Tirion as the authoring tool | **not used**: CLI not installed, no provider key. See `docs/integrations.md` |
 | Three-minute demo video | shot list ready in `docs/video-script.md`, not recorded |
