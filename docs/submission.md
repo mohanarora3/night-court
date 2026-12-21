@@ -1,0 +1,95 @@
+# Submission wording: with the gap named, or not at all
+
+Two outcomes, both honest, and the choice is his. This file exists so the words
+are ready and nobody writes them in a hurry at 11:50 PM.
+
+Nothing here opens the submission flow or signs in to WeMakeDevs.
+
+---
+
+## A. Submitted as an honest partial
+
+Use this if the Tirion session runs (then say what it did) or if it does not run
+and he decides a partial entry is worth more than none.
+
+### The one-line description
+
+> An unattended, resumable crew that finds, classifies, fixes and verifies flaky
+> Python tests, with a durable queue, a kill/resume proof, and a six-hour
+> unattended run log.
+
+### The paragraph that has to be there
+
+> Built with Claude Code as the authoring tool, not Tirion: Tirion was installed
+> and its headless interface was coded against, but no authoring session was ever
+> run through it, so the requirement that the project be built with Tirion is
+> **unmet**. The crew's fixer is deterministic Python, and no model was in its
+> decision path. The six-hour window (11:16 to 17:16 IST on 21 December) ran
+> unattended under the Omega CLI's subagent runner, but it was **not one
+> uninterrupted process**: the host kills detached processes, so it spanned
+> twelve machine restarts, most of which resumed from durable state and at least
+> one of which started a fresh job after a workspace restore rolled the state
+> back.
+
+If the Tirion session did run, replace the first sentence with what it actually
+did, cite the commit, and keep every other sentence.
+
+### What is proven, in the words to use
+
+* 27 crew jobs, all completed, 1,765 test-command runs, in the log at
+  `runs/omega-night-shift.log` (1,940 lines).
+* 49 classifications of `flaky` and 27 of `real_bug`; 49 patches generated, all
+  49 verified by re-running the test, none accepted unverified.
+* Kill and resume: `scripts/demo_kill_resume.sh`, and the `job.resumed` lines in
+  the log with `runs_retained` greater than zero.
+* SonarQube Cloud quality gate passing on `main` on new code: 83.3% new-code
+  coverage, all six conditions OK. It is a new-code gate, so say that too.
+
+### What must not appear
+
+* "Built with Tirion", "authored with Tirion", "Tirion drove the crew".
+* "One uninterrupted six-hour run", "no restarts", "survived every restart
+  without losing state".
+* "A local model ran the agents". It did not; the model was tested and rejected.
+* Any claim of a live pull request. The branch is produced and verified, never
+  pushed.
+
+### Form fields
+
+* Repo: https://github.com/mohanarora3/night-court
+* Video: the link, once recorded from `docs/video-script.md`
+* Run log: `runs/omega-night-shift.log` in the repo
+* Feedback on Tirion and Omega: `docs/feedback-form.md`, with the Tirion
+  section's status line left in place
+* Anything else asking which tools were used: Claude Code for authoring, Omega
+  CLI for supervision, Ollama installed and tested but not driving anything,
+  SonarQube Cloud for the gate. Tirion: installed, adapter written, no session.
+
+---
+
+## B. Not submitted
+
+Use this if he decides a partial entry is worse than none, or if the rules read
+as requiring Tirion strictly.
+
+Then nothing is sent through the submission flow. The repository stays public as
+a piece of work with an accurate README, and the six-hour log stays in it.
+
+If he wants to tell the organizers why, one short note, and only from his own
+address:
+
+> Thank you for running Night Shift. I built Night Court, an unattended crew for
+> flaky tests, and it ran for six hours with a full log, but I did not build it
+> with Tirion and I would rather say so than submit it as if I had. If a partial
+> entry with that gap stated is useful to you, I am glad to send it; if the rule
+> is strict, I will sit this one out and try again next time.
+
+That note is optional. Not submitting needs no explanation.
+
+---
+
+## The deadline
+
+Night Shift closes Wednesday 23 December 2026, 11:59 PM IST. If the Tirion
+session has not run by the afternoon of 23 December, the choice above has to be
+made on what exists, not on what might still happen.
