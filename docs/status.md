@@ -130,6 +130,28 @@ Read back from SonarQube Cloud, on `main`, new-code view:
 So the gate is green on new code. It is not a statement that the project is
 issue-free, and the README says the same.
 
+### Second read-back, after the six-hour run was published (21 December, `d1c3e4e`)
+
+Publishing the run log and the docs added more than 20 lines of code, so the
+gate stopped skipping coverage and turned **red**: `new_coverage LT 80,
+actual 0.0`. The cause was not the tests (they passed in CI throughout) but that
+the new lines in `nightcourt/cli.py` and `nightcourt/report.py` had no test
+exercising them. Two test files fixed it: `tests/test_export_log.py` (full
+write, append mode, since-id slicing, the CLI path) and
+`tests/test_fixture_init.py` (an empty leftover target is replaced, a non-empty
+one is refused without `--force`).
+
+Read back from SonarQube Cloud on `main` at `d1c3e4e`:
+
+* Quality gate: **OK**, every condition passing
+* New-code coverage: **83.3%**; new-code reliability, security and
+  maintainability ratings all A; duplications 0.0%; hotspots reviewed 100%
+* Project totals for context: 1 reliability issue, 1 maintainability issue,
+  0 security issues, 47.8% coverage
+
+Green means the change added no gate failures. The project-level issues listed
+above are still open and are not hidden by it.
+
 ## The six-hour run (finished, 21 December 2026)
 
 The crew ran unattended for six hours under Omega's subagent runner, on a machine
@@ -169,15 +191,15 @@ detected. Those jobs still completed and patched what they found.
 
 ## What to do next, in order
 
-1. Install Tirion (`curl -fsSL .../install.sh | sh`), configure a provider key,
-   and use it for the remaining authoring work, so the video can show it and the
-   README disclosure can be replaced with the real story.
-2. Create the GitHub repo, push the branch, connect SonarQube Cloud, and get the
-   quality gate to report `OK` on `main`. Then set `adapters.sonarqube.*` and run
-   `nightcourt doctor` to confirm the adapter reports `live`.
-3. Install the Omega CLI (`npm i -g @future-agi/omega`), write the Omega agent
-   spec for the four roles, and start **one uninterrupted** six-hour run that
-   writes its timestamped log to `runs/`. Do not interrupt it.
-4. Record the three-minute video against the outline in `docs/demo.md`, using
-   the separate kill/resume proof for the pull-the-plug shot.
-5. Fill in the feedback form on Tirion and Omega.
+1. Record the three-minute video against `docs/video-script.md`. Every shot is
+   rehearsed and its expected output is quoted there; the demo shots run in a
+   copy of the repo so the six-hour state is not wiped.
+2. Submit the feedback form from `docs/feedback-form.md`. The Tirion answers are
+   documentation-level except the auth gotcha, and the draft says so.
+3. Install Tirion (`curl -fsSL .../install.sh | sh`), configure a provider key,
+   and use it for authoring work, so the README disclosure can be replaced with
+   the real story and a Tirion shot can go in the video.
+4. Run the six-hour shift on a host that does not kill detached processes, so the
+   gate can be met as one uninterrupted process instead of 12 resumptions.
+5. Set `adapters.sonarqube.*` and run `nightcourt doctor` to confirm the adapter
+   reports `live` rather than `unavailable`.
