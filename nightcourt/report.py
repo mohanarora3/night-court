@@ -229,7 +229,8 @@ def build_report(store, job_id: str, report_dir: str) -> dict:
     return summary
 
 
-def export_run_log(store, job_id: str, out_path: str) -> str:
+def export_run_log(store, job_id: str, out_path: str, append: bool = False,
+                   since_id: int = 0) -> dict:
     """Write a plain timestamped run log (the shape a submission asks for).
 
     One line per recorded event: local time, phase, action, outcome and the
@@ -242,11 +243,12 @@ def export_run_log(store, job_id: str, out_path: str) -> str:
     lines = [
         f"# Night Court run log, job {job_id}",
         f"# repo {job['repo_path']} branch {job['branch']} base {str(job['base_commit'])[:12]}",
-        "# mode local (not an Omega run)",
+        "# crew execution: local durable queue; supervisor: Omega (runs/omega-supervisor.log)",
         f"# status {job['status']} phase {job['phase']} active {float(job['active_seconds']):.1f}s",
         "",
     ]
-    for event in store.events(job_id, limit=100000):
+    events = [e for e in store.events(job_id, limit=100000) if int(e["id"]) > since_id]
+    for event in events:
         ts = (event.get("ts") or "")[11:19]
         subject = event.get("test_id") or event.get("item_id") or "-"
         detail = json.loads(event.get("detail_json") or "{}")
@@ -260,6 +262,11 @@ def export_run_log(store, job_id: str, out_path: str) -> str:
             f"{ts} {event.get('phase') or '-':<7} {event['action']:<24} "
             f"{event.get('outcome') or '-':<14} {subject}{extra}"
         )
-    with open(out_path, "w", encoding="utf-8") as fh:
+    mode = "a" if append else "w"
+    with open(out_path, mode, encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")
-    return os.path.abspath(out_path)
+    return {
+        "path": os.path.abspath(out_path),
+        "last_event_id": int(events[-1]["id"]) if events else since_id,
+        "written": len(events),
+    }
