@@ -19,7 +19,7 @@ hackathon (17–23 December 2026, closes Wed 23 Dec 11:59 PM IST).
 | --- | --- |
 | Local end-to-end demo (fixture repo) | **works**, 70 test-command runs per job |
 | Durable queue, kill and resume | **works**, proven by `scripts/demo_kill_resume.sh` |
-| Four agent roles with conservative classification | **works**, 41 automated tests |
+| Four agent roles with conservative classification | **works**, 49 automated tests |
 | Public GitHub repo | **published**: https://github.com/mohanarora3/night-court, CI green on main |
 | SonarQube quality gate green on main | **passed** on main, read from SonarQube Cloud (`mohanarora3_night-court`): all six conditions OK, new-code coverage 83.3%. It is a new-code gate, so it says nothing about the rest of the project, which still carries 1 reliability and 1 maintainability issue and 47.8% coverage |
 | Unattended six-hour Omega run + timestamped log | **done, with one caveat**: 11:16:32–17:16:32 IST, 27 jobs, 1,765 test runs, 49 `flaky`, 27 `real_bug`, 49 patches verified, 1,940-line log in `runs/omega-night-shift.log`. It was not one uninterrupted process (12 restarts, each resumed from durable state); see below |
@@ -99,7 +99,7 @@ nightcourt list
 ```
 nightcourt/            the crew: controller, store, roles, adapters, CLI
 fixtures/flaky_demo/   labelled demo target: 3 known-bad tests, 3 healthy ones
-tests/                 41 tests: state/resume, parsing, classification, patches, verification
+tests/                 49 tests: state/resume, parsing, classification, patches, verification
 docs/                  integrations, architecture, configuration, demo, troubleshooting,
                        sonarqube, publishing, feedback-form, plan, status
 scripts/               demo_local.sh, demo_kill_resume.sh, run_unattended.sh, six_hour_run.sh
