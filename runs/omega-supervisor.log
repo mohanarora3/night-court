@@ -1,0 +1,61 @@
+2026-12-21T11:13:45+05:30 shift start window=21600s chunk=1200s duty=17s model=ollama:qwen2.5-coder:1.5b
+2026-12-21T11:13:45+05:30 shift crew = Night Court's durable queue; this process runs under Omega
+2026-12-21T11:13:45+05:30 shift starting a new crew job (budget 1200s, duty 17s)
+job job-7279dfdcf306 created; worktree /workspace/night-court-fresh/.nightcourt/worktrees/job-7279dfdcf306
+2026-12-21T11:16:32+05:30 shift start (or restart) window=21600s chunk=1200s duty=17s model=ollama:qwen2.5-coder:1.5b anchored=1797831992
+2026-12-21T11:16:32+05:30 shift crew = Night Court's durable queue; this process runs under Omega
+2026-12-21T11:16:32+05:30 shift found unfinished job job-7279dfdcf306 (status=stopped phase=judge); it will be resumed
+2026-12-21T11:16:32+05:30 shift resuming job-7279dfdcf306 (status=stopped phase=judge active=19.3s, budget 1200s)
+2026-12-21T11:16:54+05:30 shift job job-7279dfdcf306 chunk done: status=completed phase=done active=40.1s
+2026-12-21T11:16:54+05:30 shift starting a new crew job (budget 1200s, duty 17s)
+job job-15bb50e46642 created; worktree /workspace/night-court-fresh/.nightcourt/worktrees/job-15bb50e46642
+2026-12-21T11:27:13+05:30 shift start (or restart) window=21600s chunk=1200s duty=17s model=ollama:qwen2.5-coder:1.5b anchored=1797831992
+2026-12-21T11:27:13+05:30 shift crew = Night Court's durable queue; this process runs under Omega
+2026-12-21T11:27:14+05:30 shift found unfinished job job-15bb50e46642 (status=stopped phase=scout); it will be resumed
+2026-12-21T11:27:14+05:30 shift resuming job-15bb50e46642 (status=stopped phase=scout active=2.6s, budget 1200s)
+2026-12-21T11:27:44+05:30 shift job job-15bb50e46642 chunk done: status=completed phase=done active=32.3s
+2026-12-21T11:27:44+05:30 shift starting a new crew job (budget 1200s, duty 17s)
+job job-9537124f8f98 created; worktree /workspace/night-court-fresh/.nightcourt/worktrees/job-9537124f8f98
+2026-12-21T11:36:32+05:30 shift start (or restart) window=21600s chunk=1200s duty=17s model=ollama:qwen2.5-coder:1.5b anchored=1797831992
+2026-12-21T11:36:32+05:30 shift crew = Night Court's durable queue; this process runs under Omega
+2026-12-21T11:36:33+05:30 shift starting a new crew job (budget 1200s, duty 17s)
+job job-b1ff51a6979f created; worktree /workspace/night-court-fresh/.nightcourt/worktrees/job-b1ff51a6979f
+2026-12-21T11:45:49+05:30 shift start (or restart) window=21600s chunk=1200s duty=17s model=ollama:qwen2.5-coder:1.5b anchored=1797831992
+2026-12-21T11:45:49+05:30 shift crew = Night Court's durable queue; this process runs under Omega
+2026-12-21T11:45:49+05:30 shift found unfinished job job-b1ff51a6979f (status=running phase=scout); it will be resumed
+2026-12-21T11:45:49+05:30 shift resuming job-b1ff51a6979f (status=running phase=scout active=1.2s, budget 1200s)
+2026-12-21T11:46:22+05:30 shift job job-b1ff51a6979f chunk done: status=completed phase=done active=32.7s
+2026-12-21T11:46:22+05:30 shift starting a new crew job (budget 1200s, duty 17s)
+job job-0983127ed2fb created; worktree /workspace/night-court-fresh/.nightcourt/worktrees/job-0983127ed2fb
+2026-12-21T11:55:22+05:30 shift start (or restart) window=21600s chunk=1200s duty=17s model=ollama:qwen2.5-coder:1.5b anchored=1797831992
+2026-12-21T11:55:22+05:30 shift crew = Night Court's durable queue; this process runs under Omega
+2026-12-21T11:55:22+05:30 shift starting a new crew job (budget 1200s, duty 17s)
+job job-0bcbb83afcff created; worktree /workspace/night-court-fresh/.nightcourt/worktrees/job-0bcbb83afcff
+2026-12-21T12:04:36+05:30 shift start (or restart) window=21600s chunk=1200s duty=17s model=ollama:qwen2.5-coder:1.5b anchored=1797831992
+2026-12-21T12:04:36+05:30 shift crew = Night Court's durable queue; this process runs under Omega
+2026-12-21T12:04:37+05:30 shift starting a new crew job (budget 1200s, duty 17s)
+job job-51625be26388 created; worktree /workspace/night-court-fresh/.nightcourt/worktrees/job-51625be26388
+2026-12-21T12:13:57+05:30 shift start (or restart) window=21600s chunk=1200s duty=17s model=ollama:qwen2.5-coder:1.5b anchored=1797831992
+2026-12-21T12:13:57+05:30 shift crew = Night Court's durable queue; this process runs under Omega
+2026-12-21T12:13:57+05:30 shift starting a new crew job (budget 1200s, duty 17s)
+job job-4e0f3e254120 created; worktree /workspace/night-court-fresh/.nightcourt/worktrees/job-4e0f3e254120
+2026-12-21T12:23:14+05:30 shift start (or restart) window=21600s chunk=1200s duty=17s model=ollama:qwen2.5-coder:1.5b anchored=1797831992
+2026-12-21T12:23:14+05:30 shift crew = Night Court's durable queue; this process runs under Omega
+2026-12-21T12:23:14+05:30 shift starting a new crew job (budget 1200s, duty 17s)
+job job-b77835884248 created; worktree /workspace/night-court-fresh/.nightcourt/worktrees/job-b77835884248
+2026-12-21T12:32:43+05:30 shift start (or restart) window=21600s chunk=1200s duty=17s model=ollama:qwen2.5-coder:1.5b anchored=1797831992
+2026-12-21T12:32:43+05:30 shift crew = Night Court's durable queue; this process runs under Omega
+2026-12-21T12:32:43+05:30 shift starting a new crew job (budget 1200s, duty 17s)
+job job-196a3e217559 created; worktree /workspace/night-court-fresh/.nightcourt/worktrees/job-196a3e217559
+2026-12-21T12:41:53+05:30 shift start (or restart) window=21600s chunk=120s duty=6s model=ollama:qwen2.5-coder:1.5b anchored=1797831992
+2026-12-21T12:41:53+05:30 shift crew = Night Court's durable queue; this process runs under Omega
+2026-12-21T12:41:54+05:30 shift starting a new crew job (budget 120s, duty 6s)
+job job-82ded422513f created; worktree /workspace/night-court-fresh/.nightcourt/worktrees/job-82ded422513f
+2026-12-21T12:51:19+05:30 shift start (or restart) window=21600s chunk=120s duty=6s model=ollama:qwen2.5-coder:1.5b anchored=1797831992
+2026-12-21T12:51:19+05:30 shift crew = Night Court's durable queue; this process runs under Omega
+2026-12-21T12:51:19+05:30 shift starting a new crew job (budget 120s, duty 6s)
+job job-9ba8b4a76a60 created; worktree /workspace/night-court-fresh/.nightcourt/worktrees/job-9ba8b4a76a60
+2026-12-21T13:00:42+05:30 shift start (or restart) window=21600s chunk=90s duty=1s model=ollama:qwen2.5-coder:1.5b anchored=1797831992
+2026-12-21T13:00:42+05:30 shift crew = Night Court's durable queue; this process runs under Omega
+2026-12-21T13:00:42+05:30 shift starting a new crew job (budget 90s, duty 1s)
+job job-a2e08611d311 created; worktree /workspace/night-court-fresh/.nightcourt/worktrees/job-a2e08611d311
