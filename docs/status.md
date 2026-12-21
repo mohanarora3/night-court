@@ -103,12 +103,32 @@ analysis, any pull request, any public repository.
 | --- | --- | --- |
 | Public GitHub repo, started during the event | published, 3 commits | https://github.com/mohanarora3/night-court |
 | README explaining the agents and how to run them | done | - |
-| SonarQube Cloud project, quality gate passing on main | project imported, no analysis yet | needs `SONAR_TOKEN` and `SONAR_HOST_URL` repo secrets, then the first CI run on main |
+| SonarQube Cloud project, quality gate passing on main | **done**: `mohanarora3_night-court`, gate Passed on main | new-code gate; coverage and duplication conditions were not applied because this change had fewer than 20 new lines |
 | Run log of agents working unattended for 6+ hours | not produced | Omega CLI and provider key unavailable; local mode can hold a 6 h budget but that is not an Omega run |
 | Kill/resume demonstration | done locally, in the repo | video not recorded |
 | Demo video <= 3 min | outline only | not recorded |
 | Feedback form on Tirion and Omega | not submitted | needs a real Tirion/Omega session first |
 | Tirion as the authoring tool | not used | CLI and provider key unavailable; disclosed in the README as required |
+
+## First CI run and the gate (21 December 2026)
+
+`.github/workflows/ci.yml` on `main` (`8d6703c`): lint, mypy, 41 tests, SonarQube
+scan and quality gate all green. The first attempt failed at the gate step
+because SonarQube had not computed a status yet ("Quality gate: Not computed",
+"The next analysis will update the quality gate status"); the second analysis on
+the same commit computed it and the re-run passed.
+
+Read back from SonarQube Cloud, on `main`, new-code view:
+
+* Quality gate: **Passed**
+* New issues: 0; new accepted issues: 0
+* Coverage: "There are not enough lines to compute coverage" (the under-20-new-lines
+  rule), Duplications: no conditions set
+* Project totals for context: 1 reliability issue, 1 maintainability issue,
+  0 security issues, 37.3% coverage, 0.0% duplications
+
+So the gate is green on new code. It is not a statement that the project is
+issue-free, and the README says the same.
 
 ## What to do next, in order
 
