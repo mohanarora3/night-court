@@ -104,7 +104,7 @@ analysis, any pull request, any public repository.
 | Public GitHub repo, started during the event | published, 3 commits | https://github.com/mohanarora3/night-court |
 | README explaining the agents and how to run them | done | - |
 | SonarQube Cloud project, quality gate passing on main | **done**: `mohanarora3_night-court`, gate Passed on main | new-code gate; coverage and duplication conditions were not applied because this change had fewer than 20 new lines |
-| Run log of agents working unattended for 6+ hours | **done**: 11:16:32–17:16:32 IST on 21 December 2026, `runs/omega-night-shift.log` (1,940 lines, 27 jobs, 1,765 test runs) | Omega 1.8.3 supervises; it was 12 restarts resuming from durable state, not one uninterrupted process. See the honesty paragraph below |
+| Run log of agents working unattended for 6+ hours | **done**: 11:16:32–17:16:32 IST on 21 December 2026, `runs/omega-night-shift.log` (1,940 lines, 27 jobs, 1,765 test runs) | Omega 1.8.3 supervises; it was 12 restarts, not one uninterrupted process, and not twelve clean resumptions either: one restart started a fresh job after a workspace restore rolled the state back. See the honesty paragraph below |
 | Kill/resume demonstration | done locally, in the repo | video not recorded |
 | Demo video <= 3 min | shot list ready (`docs/video-script.md`) | not recorded |
 | Feedback form on Tirion and Omega | not submitted | needs a real Tirion/Omega session first |
@@ -165,10 +165,16 @@ tool call).
   every line is a recorded action. Supervisor markers in `runs/omega-supervisor.log`.
 * Window anchored in `runs/.shift-start`; a restart continues the same six hours.
 * Restarts: this host kills detached processes when the controlling shell exits, so
-  the supervisor was restarted **12 times** and each restart **resumed from durable
-  state**. The log says so on every restart. The window was therefore not one
-  uninterrupted process; that is the one requirement this host cannot satisfy, and
-  it is stated rather than glossed.
+  the supervisor was restarted **12 times**. Three of those restarts found an
+  unfinished job and **resumed it from the durable queue**; the others started a
+  new job because the previous one had finished. One restart did not resume: at
+  **11:36** the host restored the workspace from a snapshot, which rolled the
+  SQLite state back with it, and the shift started a fresh job. The log shows it:
+  the first job's section appears twice, and its timestamps jump from 11:12 to
+  05:43, because the database and the exporter's watermark went back together.
+  The window was therefore not one uninterrupted process, and it was not twelve
+  clean resumptions. That is the one requirement this host cannot satisfy, and it
+  is stated rather than glossed.
 
 What the window produced, read from the durable state and the log:
 
