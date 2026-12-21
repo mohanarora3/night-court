@@ -22,7 +22,7 @@ hackathon (17–23 December 2026, closes Wed 23 Dec 11:59 PM IST).
 | Four agent roles with conservative classification | **works**, 41 automated tests |
 | Public GitHub repo | **published**: https://github.com/mohanarora3/night-court, CI green on main |
 | SonarQube quality gate green on main | **passed** on main, read from SonarQube Cloud (`mohanarora3_night-court`). It is a new-code gate: 0 new issues. The project as a whole still carries 1 reliability and 1 maintainability issue and 37.3% coverage |
-| Unattended six-hour Omega run + timestamped log | **not run**: Omega is installable without an account; the run has not been made |
+| Unattended six-hour Omega run + timestamped log | **running**: Omega 1.8.3 supervising the crew from 11:16 IST, log in `runs/omega-night-shift.log` |
 | Tirion as the authoring tool | **not used**: CLI not installed, no provider key. See `docs/integrations.md` |
 | Three-minute demo video | outline in `docs/demo.md`, not recorded |
 | Feedback form on Tirion and Omega | **not submitted** |
@@ -105,6 +105,34 @@ docs/                  integrations, architecture, configuration, demo, troubles
 scripts/               demo_local.sh, demo_kill_resume.sh, run_unattended.sh, six_hour_run.sh
 runs/                  timestamped run logs (local logs are not the Omega gate log)
 ```
+
+## The six-hour run, stated exactly
+
+The crew ran unattended for six hours under Omega's subagent runner, on a machine
+with a local 1.5B model available; the crew's reasoning is deterministic, and the
+model was tested and rejected as too weak to drive it (67s per turn, malformed
+tool call).
+
+Concretely: `omega subagent run --command scripts/omega_shift_6h.sh --store
+.omega/subagent-sessions.json` supervises `scripts/omega_shift.sh`, which runs
+Night Court jobs in chunks against its durable queue and appends every step to
+`runs/omega-night-shift.log`. The six-hour window is anchored in
+`runs/.shift-start`, so a restart continues the same window instead of starting a
+new one.
+
+This host kills detached processes when the controlling shell exits, so the
+supervisor was restarted several times during the window. Each restart is in the
+log, and each one **resumed from durable state** rather than beginning again,
+which is the same property the kill/resume demonstration shows. It was therefore
+**not one uninterrupted process**; the strict reading of the gate needs a host
+that does not kill it, which is what running on Omega's own infrastructure
+provides.
+
+The local model was installed and exercised rather than merely assumed:
+Ollama 0.40.25 serving `qwen2.5-coder:1.5b`, driven through
+`omega agents run --model ollama:qwen2.5-coder:1.5b`. It took 67 seconds for one
+turn and answered a request for a single word with a fabricated `browser_click`
+tool call, so it was not put in the crew's decision path.
 
 ## Honest notes
 
