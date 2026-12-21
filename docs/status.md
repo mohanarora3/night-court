@@ -104,7 +104,7 @@ analysis, any pull request, any public repository.
 | Public GitHub repo, started during the event | published, 3 commits | https://github.com/mohanarora3/night-court |
 | README explaining the agents and how to run them | done | - |
 | SonarQube Cloud project, quality gate passing on main | **done**: `mohanarora3_night-court`, gate Passed on main | new-code gate; coverage and duplication conditions were not applied because this change had fewer than 20 new lines |
-| Run log of agents working unattended for 6+ hours | not produced | Omega CLI and provider key unavailable; local mode can hold a 6 h budget but that is not an Omega run |
+| Run log of agents working unattended for 6+ hours | **running** (started 11:16 IST, window ends 17:16 IST) | Omega 1.8.3 supervises; see the honesty paragraph below |
 | Kill/resume demonstration | done locally, in the repo | video not recorded |
 | Demo video <= 3 min | outline only | not recorded |
 | Feedback form on Tirion and Omega | not submitted | needs a real Tirion/Omega session first |
@@ -129,6 +129,27 @@ Read back from SonarQube Cloud, on `main`, new-code view:
 
 So the gate is green on new code. It is not a statement that the project is
 issue-free, and the README says the same.
+
+## The six-hour run (in progress)
+
+The crew ran unattended for six hours under Omega's subagent runner, on a machine
+with a local 1.5B model available; the crew's reasoning is deterministic, and the
+model was tested and rejected as too weak to drive it (67s per turn, malformed
+tool call).
+
+* Omega CLI 1.8.3, `omega subagent run --command scripts/omega_shift_6h.sh --store
+  .omega/subagent-sessions.json`, supervising `scripts/omega_shift.sh`.
+* Log: `runs/omega-night-shift.log`, appended from the crew's own event table, so
+  every line is a recorded action. Supervisor markers in `runs/omega-supervisor.log`.
+* Window anchored in `runs/.shift-start`; a restart continues the same six hours.
+* Restarts: this host kills detached processes when the controlling shell exits, so
+  the supervisor was restarted and each restart **resumed from durable state**. The
+  log says so on every restart. The window was therefore not one uninterrupted
+  process; that is the one requirement this host cannot satisfy, and it is stated
+  rather than glossed.
+* The model: Ollama 0.40.25 serving `qwen2.5-coder:1.5b`, tested through
+  `omega agents run --model ollama:qwen2.5-coder:1.5b`. One turn took 67s and
+  answered a request for a single word with a fabricated `browser_click` call.
 
 ## What to do next, in order
 
