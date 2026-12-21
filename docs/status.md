@@ -104,9 +104,9 @@ analysis, any pull request, any public repository.
 | Public GitHub repo, started during the event | published, 3 commits | https://github.com/mohanarora3/night-court |
 | README explaining the agents and how to run them | done | - |
 | SonarQube Cloud project, quality gate passing on main | **done**: `mohanarora3_night-court`, gate Passed on main | new-code gate; coverage and duplication conditions were not applied because this change had fewer than 20 new lines |
-| Run log of agents working unattended for 6+ hours | **running** (started 11:16 IST, window ends 17:16 IST) | Omega 1.8.3 supervises; see the honesty paragraph below |
+| Run log of agents working unattended for 6+ hours | **done**: 11:16:32–17:16:32 IST on 21 December 2026, `runs/omega-night-shift.log` (1,940 lines, 27 jobs, 1,765 test runs) | Omega 1.8.3 supervises; it was 12 restarts resuming from durable state, not one uninterrupted process. See the honesty paragraph below |
 | Kill/resume demonstration | done locally, in the repo | video not recorded |
-| Demo video <= 3 min | outline only | not recorded |
+| Demo video <= 3 min | shot list ready (`docs/video-script.md`) | not recorded |
 | Feedback form on Tirion and Omega | not submitted | needs a real Tirion/Omega session first |
 | Tirion as the authoring tool | not used | CLI and provider key unavailable; disclosed in the README as required |
 
@@ -130,7 +130,7 @@ Read back from SonarQube Cloud, on `main`, new-code view:
 So the gate is green on new code. It is not a statement that the project is
 issue-free, and the README says the same.
 
-## The six-hour run (in progress)
+## The six-hour run (finished, 21 December 2026)
 
 The crew ran unattended for six hours under Omega's subagent runner, on a machine
 with a local 1.5B model available; the crew's reasoning is deterministic, and the
@@ -143,10 +143,26 @@ tool call).
   every line is a recorded action. Supervisor markers in `runs/omega-supervisor.log`.
 * Window anchored in `runs/.shift-start`; a restart continues the same six hours.
 * Restarts: this host kills detached processes when the controlling shell exits, so
-  the supervisor was restarted and each restart **resumed from durable state**. The
-  log says so on every restart. The window was therefore not one uninterrupted
-  process; that is the one requirement this host cannot satisfy, and it is stated
-  rather than glossed.
+  the supervisor was restarted **12 times** and each restart **resumed from durable
+  state**. The log says so on every restart. The window was therefore not one
+  uninterrupted process; that is the one requirement this host cannot satisfy, and
+  it is stated rather than glossed.
+
+What the window produced, read from the durable state and the log:
+
+| Measure | Value |
+| --- | --- |
+| Crew jobs | 27, every one `completed` |
+| Test-command runs | 1,765 |
+| Classifications | 49 `flaky`, 27 `real_bug` |
+| Patches | 49 generated, 49 verified, 0 failed |
+| Log | 1,940 lines, 28 job sections, 166 KB |
+| First and last job | 11:12:42 and 17:13:39 IST |
+
+Two of the 27 jobs classified two of the three fixture tests rather than all
+three: the scout samples a test only if it failed in the scout's initial suite
+run, and the worker test does not fail on every run, so it was not always
+detected. Those jobs still completed and patched what they found.
 * The model: Ollama 0.40.25 serving `qwen2.5-coder:1.5b`, tested through
   `omega agents run --model ollama:qwen2.5-coder:1.5b`. One turn took 67s and
   answered a request for a single word with a fabricated `browser_click` call.
