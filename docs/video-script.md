@@ -14,7 +14,7 @@ which is where the six-hour evidence lives, so run them in a throwaway copy:
 
 ```sh
 cp -a /workspace/night-court-fresh /workspace/night-court-demo
-cd /workspace/night-court-fresh && python3 -m pytest -q   # 41 passed, warms the interpreter
+cd /workspace/night-court-fresh && python3 -m pytest -q   # 49 passed, warms the interpreter
 cd /workspace/night-court-demo  && python3 -m pytest -q
 ```
 
