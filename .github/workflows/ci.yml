@@ -27,18 +27,15 @@ jobs:
         run: |
           python -m coverage run -m pytest -q
           python -m coverage xml
-      # The quality gate only reports OK once SONAR_TOKEN and SONAR_HOST_URL
-      # are configured as repository secrets and the project key is set in
-      # sonar-project.properties. Until then this step fails rather than
-      # pretending the gate passed.
+      # These two steps need repository secrets SONAR_TOKEN and SONAR_HOST_URL.
+      # They are deliberately not gated on an `if:`: a missing secret fails the
+      # job loudly instead of silently skipping the gate.
       - name: SonarQube scan
-        if: ${{ env.SONAR_TOKEN != '' }}
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
         uses: SonarSource/sonarqube-scan-action@v5
       - name: Quality gate
-        if: ${{ env.SONAR_TOKEN != '' }}
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}

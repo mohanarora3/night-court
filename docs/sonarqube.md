@@ -2,7 +2,8 @@
 
 ## What is in the repo
 
-* `sonar-project.properties`: project key, sources (`nightcourt`), tests
+* `sonar-project.properties`: project key `mohanarora3_night-court`, organization
+  `mohanarora3`, sources (`nightcourt`), tests
   (`tests`), Python 3.10, coverage path, and exclusions for the fixture, state,
   logs and reports.
 * `.github/workflows/ci.yml`: ruff, mypy, pytest with coverage, then the
@@ -16,8 +17,7 @@
 
 1. Sign in to SonarQube Cloud with the GitHub account that owns the repository.
 2. Import the repository as a project; note the project key and organization
-   (`sonar.organization` in `sonar-project.properties` is a placeholder and must
-   be replaced).
+   (already set: key `mohanarora3_night-court`, organization `mohanarora3`).
 3. Create a user token in SonarQube Cloud.
 4. In the GitHub repository, add repository secrets `SONAR_TOKEN` and
    `SONAR_HOST_URL`.
