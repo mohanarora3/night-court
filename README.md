@@ -48,6 +48,13 @@ produced:
 bash scripts/demo_local.sh
 ```
 
+The six-hour window and its log:
+
+```sh
+bash scripts/six_hour_run.sh 6 300     # 6 h budget, 300 s idle between items
+python3 -m nightcourt export-log <job-id> --out runs/night-shift.log
+```
+
 ## What a job does
 
 ```
@@ -83,6 +90,7 @@ nightcourt status [JOB]              # state, queue, classifications, patches
 nightcourt stop JOB                  # graceful stop at the next item boundary
 nightcourt resume JOB                # continue after a stop or a SIGKILL
 nightcourt report JOB                # regenerate the markdown + json report
+nightcourt export-log JOB [--out runs/night-shift.log]   # plain timestamped run log
 nightcourt list
 ```
 
@@ -92,8 +100,10 @@ nightcourt list
 nightcourt/            the crew: controller, store, roles, adapters, CLI
 fixtures/flaky_demo/   labelled demo target: 3 known-bad tests, 3 healthy ones
 tests/                 41 tests: state/resume, parsing, classification, patches, verification
-docs/                  integrations, architecture, configuration, demo, troubleshooting, status
-scripts/               demo_local.sh, demo_kill_resume.sh, run_unattended.sh
+docs/                  integrations, architecture, configuration, demo, troubleshooting,
+                       sonarqube, publishing, feedback-form, plan, status
+scripts/               demo_local.sh, demo_kill_resume.sh, run_unattended.sh, six_hour_run.sh
+runs/                  timestamped run logs (local logs are not the Omega gate log)
 ```
 
 ## Honest notes

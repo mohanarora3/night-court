@@ -7,6 +7,7 @@
     nightcourt status [ID]   state, queue, classifications, patches
     nightcourt stop ID       ask a running job to stop at the next item boundary
     nightcourt report ID     (re)generate the markdown report
+    nightcourt export-log ID write a plain timestamped run log
     nightcourt list          recent jobs
     nightcourt fixture-init  materialise the labelled demo fixture as a git repo
 """
@@ -22,7 +23,7 @@ import sys
 
 from .config import Config, load_config, write_default_config
 from .controller import Controller
-from .report import build_report
+from .report import build_report, export_run_log
 from .store import Store
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -147,6 +148,14 @@ def cmd_report(args) -> int:
     return 0
 
 
+def cmd_export_log(args) -> int:
+    config = load_config(args.config)
+    store = _store(config)
+    path = export_run_log(store, args.job_id, args.out)
+    print(path)
+    return 0
+
+
 def cmd_list(args) -> int:
     config = load_config(args.config)
     store = _store(config)
@@ -213,6 +222,11 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("report", help="generate the markdown report")
     p.add_argument("job_id")
     p.set_defaults(func=cmd_report)
+
+    p = sub.add_parser("export-log", help="write a plain timestamped run log")
+    p.add_argument("job_id")
+    p.add_argument("--out", default="runs/night-shift.log")
+    p.set_defaults(func=cmd_export_log)
 
     p = sub.add_parser("list", help="recent jobs")
     p.add_argument("--limit", type=int, default=20)

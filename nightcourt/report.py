@@ -227,3 +227,39 @@ def build_report(store, job_id: str, report_dir: str) -> dict:
         fh.write("\n")
     summary["summary_path"] = os.path.abspath(json_path)
     return summary
+
+
+def export_run_log(store, job_id: str, out_path: str) -> str:
+    """Write a plain timestamped run log (the shape a submission asks for).
+
+    One line per recorded event: local time, phase, action, outcome and the
+    item or test it belongs to. Nothing is invented; it is the event table.
+    """
+    job = store.get_job(job_id)
+    if job is None:
+        raise KeyError(f"unknown job: {job_id}")
+    os.makedirs(os.path.dirname(os.path.abspath(out_path)) or ".", exist_ok=True)
+    lines = [
+        f"# Night Court run log, job {job_id}",
+        f"# repo {job['repo_path']} branch {job['branch']} base {str(job['base_commit'])[:12]}",
+        "# mode local (not an Omega run)",
+        f"# status {job['status']} phase {job['phase']} active {float(job['active_seconds']):.1f}s",
+        "",
+    ]
+    for event in store.events(job_id, limit=100000):
+        ts = (event.get("ts") or "")[11:19]
+        subject = event.get("test_id") or event.get("item_id") or "-"
+        detail = json.loads(event.get("detail_json") or "{}")
+        extra = ""
+        if event["action"] == "job.resumed":
+            extra = f" interrupted_requeued={detail.get('interrupted_items_requeued')}" \
+                    f" runs_retained={detail.get('runs_retained')}"
+        elif event["action"] == "item.finished":
+            extra = f" elapsed={detail.get('elapsed_s')}s active={detail.get('active_seconds')}s"
+        lines.append(
+            f"{ts} {event.get('phase') or '-':<7} {event['action']:<24} "
+            f"{event.get('outcome') or '-':<14} {subject}{extra}"
+        )
+    with open(out_path, "w", encoding="utf-8") as fh:
+        fh.write("\n".join(lines) + "\n")
+    return os.path.abspath(out_path)
