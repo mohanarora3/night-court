@@ -1,71 +1,158 @@
 # Feedback form: draft answers (Tirion and Omega)
 
-The submission asks for a short feedback form on Tirion and Omega: what worked,
-what broke, what's missing. **These answers are not ready to submit.** They are
-written from the public documentation, because neither tool was actually used in
-this build. Submitting them as if they came from a real session would be false.
+The form asks three things about each tool: what worked, what broke, what is
+missing. Everything below is either **observed** on 21 December 2026 or marked
+**inference**. Nothing here is copied from a marketing page.
 
-Fill each "after the session" line from what actually happened, then send.
+Read this before submitting: **Tirion was not used to author this project.** The
+Tirion answers are documentation-level except the auth gotcha, and they say so.
+Submitting them as a report from a real authoring session would be false.
 
 ---
 
 ## Tirion
 
-**What worked** (documentation-level, not tested)
-The headless interface is documented precisely enough to code against without
-guessing: `tirion --prompt` for one non-interactive turn, `--cd` for the
-workspace, `--format result-json` with `final_text` and `outcome.status`,
-`--result-file` to save it, and `--prompt-permission-mode fail-on-ask` so an
-unattended run fails instead of waiting for a human. That last flag is the one
-that makes a coding agent usable inside an unattended pipeline at all.
+### What worked
 
-**What broke / got in the way**
-The CLI was not available in this environment, so nothing was verified beyond
-the documentation. Before that, the practical blocker is that a turn needs a
-configured provider key; the CLI reports `error: no provider is configured`
-without one, which is a clear message but means a fresh machine cannot do a
-single turn until a key is in place.
+The headless interface is documented precisely enough to write an adapter
+against without guessing: `tirion --prompt` for one non-interactive turn,
+`--cd` for the workspace, `--format result-json` returning `final_text` and
+`outcome.status`, `--result-file` to save it, and
+`--prompt-permission-mode fail-on-ask` so an unattended run fails instead of
+waiting for a human. Exit codes are documented too: 75 for provider connection
+lost, 130/143 for cancelled or timed out. That last flag is the one that makes a
+coding agent usable inside an unattended pipeline at all.
 
-**What's missing**
-A documented non-interactive way to obtain the *diff* of what a turn changed.
-The result object carries the final text and a status; for a pipeline that wants
-to apply, review and revert changes, a machine-readable change set (files,
-patches, or a commit id) would remove the need to diff the worktree afterwards.
+*Status: documentation-level. The CLI was installed for the auth check below,
+but no authoring turn was ever run, because no provider key was available.*
 
-**After the session**: replace this line with what actually happened.
+### What broke
+
+The first thing a fresh install does is fail in a way the docs do not describe.
+`tirion auth login github-copilot` answers:
+
+```
+Provider profile "github-copilot" does not exist; create it in Config first
+```
+
+The device flow will not start until a `[provider_profiles.github-copilot]`
+block exists in `~/.tirion/config/user-settings.toml`:
+
+```toml
+schema_version = 1
+
+[update]
+channel = "release"
+
+[provider_profiles.github-copilot]
+[provider_profiles.github-copilot.authentication]
+primary = { source = "oauth", scope = "user", id = "github-copilot" }
+```
+
+Then it prints a code for https://github.com/login/device. Nothing in the auth
+documentation mentions that the profile has to be written by hand first.
+
+*Status: observed by experiment on a fresh install.*
+
+### What is missing
+
+A documented non-interactive way to obtain the **diff** of what a turn changed.
+The result object carries the final text and a status; a pipeline that wants to
+apply, review and revert changes needs a machine-readable change set (files,
+patch, or commit id) rather than diffing the worktree afterwards. *(Inference:
+the result schema is documented as final text plus status, so this is what a
+pipeline is left with.)*
+
+A pre-flight readiness probe would also help: one command that answers "can this
+machine do a turn right now, and against which provider" without opening a device
+flow. *(Inference.)*
 
 ---
 
 ## Omega
 
-**What worked** (documentation-level, not tested)
-The durability model is documented end to end: durable runs with a run store,
-a worker that claims runs, stale-worker recovery, checkpoints after every
-superstep, and a documented crash test that `SIGKILL`s a child process mid-run
-and resumes. `OMEGA_TRACE_FILE` gives a trace file with no code change, and the
-trace boundaries (`run.started` … `run.finished`) are exactly what a
-"did it run unattended for six hours" claim needs.
+### What worked
 
-**What broke / got in the way**
-Not available here (no npm install, no provider key), so nothing was verified.
-The documentation is TypeScript/npm-first throughout; the examples, imports and
-CLI are all JS packages. A Python project's agent crew has to bridge to it, and
-the bridging cost is not documented anywhere I could find.
+The durability story is real, not just documented. Installed with
+`npm i -g @future-agi/omega --prefix "$HOME/.local"` (a global install fails with
+EACCES on `/usr/lib/node_modules`), `omega --version` reported 1.8.3, and
 
-**What's missing**
-A documented, minimal "supervise an external process" recipe: register a durable
-run, record heartbeats and checkpoints from a non-JS process, and have a worker
-resume it. Cookbook 39 (crash-safe workflow) and 41 (nightly scheduled agent) are
-the closest, both TypeScript. A language-neutral run-record schema would let a
-Python crew write the same store the CLI reads.
+```sh
+omega subagent run --command scripts/omega_shift_6h.sh --store .omega/subagent-sessions.json
+```
 
-**After the session**: replace this line with what actually happened.
+supervised a real six-hour window: 27 crew jobs, 1,765 test runs, 1,940 lines of
+log, from 11:16 to 17:16 IST. The host this ran on kills detached processes, so
+the supervisor was restarted 12 times; each restart continued the same store and
+the same window anchor instead of starting over. That is the property we needed
+and it held.
+
+`omega agents run --model ollama:qwen2.5-coder:1.5b --workspace <dir>` also
+reached a local Ollama server with no account and no key, which is how the model
+was tested.
+
+*Status: observed, over the full six hours.*
+
+### What broke
+
+Two things, both on the credential and model side.
+
+`omega login github-copilot --oauth --device` refuses to start without
+`--accept-subscription-terms`. That is the right place to put a consent gate,
+but it means an unattended setup cannot complete a Copilot sign-in on the user's
+behalf, so the run had to fall back to a local model. A flag that records the
+consent explicitly (`--accept-subscription-terms --accepted-by <user>`) would
+make the same gate work in a scripted setup. *(The refusal is observed; the flag
+suggestion is inference.)*
+
+The model list is misleading on a machine with no `models.dev` snapshot:
+
+```
+No models.dev snapshot cached — showing built-in providers only.
+GitHub Copilot (github-copilot) — 1 model
+  gpt-4o
+Ollama (local) (ollama) — 1 model
+  llama3.3
+```
+
+One Copilot model, and an Ollama list that names `llama3.3` while
+`ollama:qwen2.5-coder:1.5b` runs fine because it is installed locally. The
+built-in list is a static sample, and nothing on screen says "this is a sample,
+your machine may have more" — so the obvious read is that only those models
+exist.
+
+*Status: observed (`omega models --provider github-copilot`, `--provider ollama`).*
+
+### What is missing
+
+A language-neutral way for a non-JS process to write its own progress into the
+run store. Wrapping the Python crew with `subagent run` works, but the store then
+holds the wrapper's view of the run; the crew's per-item state lives in its own
+SQLite file, and joining the two is left to the operator. A small documented
+heartbeat/checkpoint call (an HTTP or file-based record) would let any language
+write the same store the CLI reads. *(Inference: based on the TypeScript-first
+run-record API and on what we had to do instead.)*
+
+A non-interactive vendor readiness check, the same gap as on Tirion: something
+that says whether a vendor is usable and which models it actually resolves,
+without a chat or a device flow. *(Inference.)*
+
+---
+
+## Also worth reporting: CI, not either tool
+
+`sonarsource/sonarqube-scan-action@v5` is flagged as unsupported by GitHub
+Actions, which asks for `@v6`. After bumping it, the first analysis on `main`
+left the quality gate at "Not computed" and only a second analysis (a re-run)
+produced a real verdict. Both are ordinary friction for anyone setting up a
+SonarQube Cloud gate during the event.
 
 ---
 
 ## What Night Court did instead, honestly
 
-The crew's own durable layer (SQLite queue, one transaction per mutation,
-`recover_interrupted()` on resume) held the six-hour budget and the kill/resume
-proof locally. That is not a substitute for the Omega gate, and neither the
-README nor `docs/status.md` presents it as one.
+The crew's own durable layer (a SQLite queue, one transaction per mutation,
+`recover_interrupted()` on resume) held the six-hour budget and produced the
+kill/resume proof, and Omega's `subagent run` supervised it for the whole window.
+That is a real Omega session, not a substitute for one; what is missing is
+Tirion, which never authored any of this code.
