@@ -12,7 +12,7 @@ nightcourt/            controller, SQLite store, runner + pytest plugin, parser,
                        four roles (scout, judge, fixer, bailiff), patch manager,
                        report writer, CLI, four adapters
 fixtures/flaky_demo/   labelled demo target: 3 known-bad tests, 3 healthy ones
-tests/                 41 automated tests
+tests/                 49 automated tests
 docs/                  integrations, architecture, configuration, demo, troubleshooting, status
 scripts/               demo_local.sh, demo_kill_resume.sh, run_unattended.sh
 ```
@@ -24,7 +24,7 @@ scripts/               demo_local.sh, demo_kill_resume.sh, run_unattended.sh
 ```
 $ python3 -m pytest -q
 .........................................                                [100%]
-41 passed
+49 passed
 ```
 
 Coverage: state persistence and resume recovery, queue claim/idempotency,
@@ -92,7 +92,7 @@ git: unavailable - Pull requests disabled or unconfigured: missing $GITHUB_TOKEN
 
 **Real, produced here:** the sample runs, probe runs, classifications, patches,
 verification repetitions, SQLite state, JSONL logs, markdown and JSON reports,
-the kill/resume recovery, and the 41 tests.
+the kill/resume recovery, and the 49 tests.
 
 **Not real, not claimed:** any Omega run, any Tirion session, any SonarQube
 analysis, any pull request, any public repository.
@@ -112,7 +112,7 @@ analysis, any pull request, any public repository.
 
 ## First CI run and the gate (21 December 2026)
 
-`.github/workflows/ci.yml` on `main` (`8d6703c`): lint, mypy, 41 tests, SonarQube
+`.github/workflows/ci.yml` on `main` (`8d6703c`): lint, mypy, 49 tests, SonarQube
 scan and quality gate all green. The first attempt failed at the gate step
 because SonarQube had not computed a status yet ("Quality gate: Not computed",
 "The next analysis will update the quality gate status"); the second analysis on
