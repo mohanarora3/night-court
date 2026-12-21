@@ -1,5 +1,21 @@
 # External interfaces: what was verified, what was decided, what is blocked
 
+Two sources of verification are recorded here: the vendor documentation this
+build was written against, and a second pass on 21 December 2026 by the agent
+that installed the tools and created the accounts. Where the second pass
+corrects the first, the correction is marked.
+
+**Corrections to the first pass**
+
+* Omega needs **no account, key or signup**. It is an open-source (Apache-2.0)
+  TypeScript/Python framework plus an npm CLI; the Future AGI platform is a
+  separate product. Installing it is the whole gate.
+* Tirion installs with **no account and no API key** (free in beta); a model
+  credential is only needed for a turn.
+* The SonarQube project does **not** need deleting or re-importing. CI analysis
+  with the token works on a public project without the GitHub app binding; the
+  binding only adds PR decoration and Automatic Analysis.
+
 Every integration below was written against documentation read during this
 build. Each one is behind a narrow adapter with two states only: `live` (works
 against the documented interface with real credentials) and `unavailable` (raises
@@ -154,3 +170,98 @@ middle of a job and start it again". They are two runs:
    `scripts/demo_kill_resume.sh` does, and it is what the video shows.
 
 An interrupted run does not count toward the six hours.
+
+
+---
+
+## Verified by the installing agent (21 December 2026)
+
+Environment: Linux x86-64, Node.js v22.24.0, npm 10.9.9. `npm i -g` fails with
+EACCES on `/usr/lib/node_modules`; use
+`npm i -g <pkg> --prefix "$HOME/.local"` and put `$HOME/.local/bin` on PATH.
+
+### Tirion
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh | sh
+tirion --version     # verified: tirion 0.5.0.983+a793bae22837
+tirion doctor        # warnings only: provider not configured
+```
+
+Headless calls, which is what the Fixer adapter makes:
+
+```sh
+tirion --prompt "fix the flaky test in tests/test_counter.py" --prompt-permission-mode fail-on-ask
+tirion --prompt - --format result-json < prompt.txt
+```
+
+Answer on stdout, diagnostics and cost on stderr. Exit codes: **75** provider
+connection lost (safe to retry), **130/143** cancelled or timed out.
+
+Credentials: `tirion auth set <provider>` reads a key from stdin;
+`tirion auth login github-copilot` / `openai-codex` use a subscription over a
+device code; stored in `~/.tirion` (0600), not in environment variables.
+
+**Gotcha found by experiment, not documented:** on a fresh install
+`tirion auth login github-copilot` answers `Provider profile "github-copilot"
+does not exist; create it in Config first`. The profile has to exist in the user
+settings file before the device flow starts:
+
+```toml
+# ~/.tirion/config/user-settings.toml
+schema_version = 1
+
+[update]
+channel = "release"
+
+[provider_profiles.github-copilot]
+[provider_profiles.github-copilot.authentication]
+primary = { source = "oauth", scope = "user", id = "github-copilot" }
+```
+
+Then the flow prints a code for https://github.com/login/device.
+
+### Omega
+
+```sh
+npm i -g @future-agi/omega --prefix "$HOME/.local"   # Node 22.18+
+omega --version      # verified: 1.8.3
+omega setup
+omega init my-night-shift
+```
+
+Credentials live in `~/.omega/connect.json` (0600) and are never printed;
+`omega auth status` reports each vendor. Sign-in variants that exist:
+
+```sh
+omega login github-copilot --oauth --device --accept-subscription-terms
+omega login openai --oauth            # ChatGPT Plus/Pro
+omega login <vendor> --api-key        # or --key <value>
+```
+
+`--oauth` for `github-copilot` refuses to start without
+`--accept-subscription-terms`. Library use reads vendor environment variables
+(`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, ...); local servers
+need no key (`ollama:<model>` against `OLLAMA_HOST`).
+
+Zero-credential fallback that was actually run: Ollama 0.40.25 serving
+`qwen2.5-coder:1.5b` on 127.0.0.1:11434, usable as `ollama:qwen2.5-coder:1.5b`.
+A 1.5B model's fixes are weak; it is a fallback, not the recommended path.
+
+### SonarQube Cloud
+
+* Organization `Mohan Arora`, key `mohanarora3`.
+* Project `night-court`, key `mohanarora3_night-court`, public:
+  https://sonarcloud.io/dashboard?id=mohanarora3_night-court
+* Token named `night-court-ci` (40 characters), in the vault, not in this repo.
+* Repo secrets needed: `SONAR_TOKEN` and `SONAR_HOST_URL=https://sonarcloud.io`.
+* Gate is the default `Sonar way` on `main`. **No analysis has been submitted,
+  so the gate reads `NONE`; that is not a pass.** The first CI run on `main`
+  produces the first analysis.
+
+### Night Shift registration
+
+Already registered: WeMakeDevs email to mohanarora707@gmail.com, 15 Dec 2026,
+subject "You're in! Get set up for Night Shift". The WeMakeDevs account password
+is not in the vault, so the submission page will need a sign-in at submission
+time.

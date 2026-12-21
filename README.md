@@ -20,9 +20,9 @@ hackathon (17–23 December 2026, closes Wed 23 Dec 11:59 PM IST).
 | Local end-to-end demo (fixture repo) | **works**, 70 test-command runs per job |
 | Durable queue, kill and resume | **works**, proven by `scripts/demo_kill_resume.sh` |
 | Four agent roles with conservative classification | **works**, 41 automated tests |
-| Public GitHub repo | **not published** (owner decision, not taken yet) |
-| SonarQube quality gate green on main | **not run**: no Sonar host, key or token here |
-| Unattended six-hour Omega run + timestamped log | **not run**: Omega CLI and provider key unavailable |
+| Public GitHub repo | **published**: https://github.com/mohanarora3/night-court |
+| SonarQube quality gate green on main | project imported; gate reads `NONE` until the first analysis runs |
+| Unattended six-hour Omega run + timestamped log | **not run**: Omega is installable without an account; the run has not been made |
 | Tirion as the authoring tool | **not used**: CLI not installed, no provider key. See `docs/integrations.md` |
 | Three-minute demo video | outline in `docs/demo.md`, not recorded |
 | Feedback form on Tirion and Omega | **not submitted** |

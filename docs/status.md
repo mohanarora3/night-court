@@ -101,9 +101,9 @@ analysis, any pull request, any public repository.
 
 | Requirement | State | Blocker |
 | --- | --- | --- |
-| Public GitHub repo, started during the event | not published | owner decision; nothing pushed |
+| Public GitHub repo, started during the event | published, 3 commits | https://github.com/mohanarora3/night-court |
 | README explaining the agents and how to run them | done | - |
-| SonarQube Cloud project, quality gate passing on main | not run | no host, key or token; config and CI workflow are in the repo |
+| SonarQube Cloud project, quality gate passing on main | project imported, no analysis yet | needs `SONAR_TOKEN` and `SONAR_HOST_URL` repo secrets, then the first CI run on main |
 | Run log of agents working unattended for 6+ hours | not produced | Omega CLI and provider key unavailable; local mode can hold a 6 h budget but that is not an Omega run |
 | Kill/resume demonstration | done locally, in the repo | video not recorded |
 | Demo video <= 3 min | outline only | not recorded |

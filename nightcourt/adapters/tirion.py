@@ -12,7 +12,10 @@ Documented facts this adapter relies on (verified by reading those pages):
   * `--prompt-permission-mode fail-on-ask` makes an unattended run fail rather
     than wait for approval.
   * A provider key must be configured first; without one the CLI exits with
-    "no provider is configured".
+    "no provider is configured". Installing needs no account (verified: tirion
+    0.5.0.983). For a subscription login, the provider profile must exist in
+    ~/.tirion/config/user-settings.toml before `tirion auth login` starts.
+  * Exit codes: 75 provider connection lost (safe to retry), 130/143 cancelled.
 
 Status in this build: NOT installed and NOT configured, so the live path is
 unavailable and Fixer uses its deterministic local strategies instead. Nothing

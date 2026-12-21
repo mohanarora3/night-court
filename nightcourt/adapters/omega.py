@@ -32,7 +32,7 @@ import shutil
 from .base import AdapterStatus, AdapterUnavailable
 
 DOCS = "https://docs.futureagi.com/docs/omega/orchestration/durable-runs/"
-INSTALL = "npm i -g @future-agi/omega"
+INSTALL = 'npm i -g @future-agi/omega --prefix "$HOME/.local"'
 
 
 class OmegaAdapter:
@@ -51,8 +51,9 @@ class OmegaAdapter:
             return AdapterStatus(
                 name=self.name, mode="unavailable",
                 detail=(
-                    "Omega CLI is not installed, so no run can be submitted. The crew's own "
-                    "queue and state store are the durable layer in local mode."
+                    "Omega CLI is not installed, so no run can be submitted. It needs no "
+                    "account or API key: it is an open-source npm CLI. The crew's own queue "
+                    "and state store are the durable layer in local mode."
                 ),
                 docs=DOCS,
                 checked={"cli": self.cli, "found": None, "enabled": self.enabled,
