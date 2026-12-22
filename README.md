@@ -85,7 +85,7 @@ Nothing is pushed to `main`, and nothing is merged.
 nightcourt init [--repo PATH]        # write a starter nightcourt.json
 nightcourt fixture-init              # materialise the labelled demo fixture as a git repo
 nightcourt doctor [--json]           # environment, repo, runner and adapter status
-nightcourt start [--max-duration S] [--duty-cycle S] [--no-run]
+nightcourt start [--max-duration S] [--duty-cycle S] [--no-run] [--fail-on {real_bug,unverified_patch,either}]
 nightcourt status [JOB]              # state, queue, classifications, patches
 nightcourt stop JOB                  # graceful stop at the next item boundary
 nightcourt resume JOB                # continue after a stop or a SIGKILL

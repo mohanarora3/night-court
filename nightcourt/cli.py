@@ -110,7 +110,24 @@ def cmd_start(args) -> int:
         _print(status)
     else:
         _print_summary(status)
-    return 0 if status["job"]["status"] in ("completed", "stopped") else 1
+    ret = 0 if status["job"]["status"] in ("completed", "stopped") else 1
+
+    # --fail-on implementation
+    if args.fail_on and status["job"]["status"] in ("completed", "stopped"):
+        store = _store(config)
+        job_id = job["id"]
+        fail_on_real_bug = fail_on_patch = False
+        if args.fail_on in ("real_bug", "either"):
+            if any(cls.get("label") == "real_bug" for cls in store.classifications(job_id)):
+                fail_on_real_bug = True
+        if args.fail_on in ("unverified_patch", "either"):
+            if any(patch.get("status") != "verified" for patch in store.patches(job_id)):
+                fail_on_patch = True
+        if (args.fail_on == "real_bug" and fail_on_real_bug) or \
+           (args.fail_on == "unverified_patch" and fail_on_patch) or \
+           (args.fail_on == "either" and (fail_on_real_bug or fail_on_patch)):
+            sys.exit(3)
+    return ret
 
 
 def cmd_resume(args) -> int:
@@ -207,6 +224,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--note", default=None)
     p.add_argument("--no-run", action="store_true", help="create the job without running it")
     p.add_argument("--json", action="store_true")
+    p.add_argument("--fail-on", choices=["real_bug", "unverified_patch", "either"], default=None,
+                  help="(exit 3 if any: real_bug classification, unverified patch, or either)")
     p.set_defaults(func=cmd_start)
 
     p = sub.add_parser("resume", help="continue a stopped or killed job")
