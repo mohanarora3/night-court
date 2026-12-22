@@ -24,7 +24,7 @@ hackathon (17–23 December 2026, closes Wed 23 Dec 11:59 PM IST).
 | SonarQube quality gate green on main | **passed** on main, read from SonarQube Cloud (`mohanarora3_night-court`): all six conditions OK, new-code coverage 83.3%. It is a new-code gate, so it says nothing about the rest of the project, which still carries 1 reliability and 1 maintainability issue and 47.8% coverage |
 | Unattended six-hour Omega run + timestamped log | **done, with two caveats**: 11:16:32–17:16:32 IST, 27 jobs, 1,765 test runs, 49 `flaky`, 27 `real_bug`, 49 patches verified, 1,940-line log in `runs/omega-night-shift.log`. It was not one uninterrupted process, and it was not twelve clean resumptions either (12 restarts, most resumed from durable state, one started a fresh job after a state loss); see below |
 | Tirion as the authoring tool | **used for one change**: session 1 on 22 December authored `--fail-on` through Tirion's headless interface, reviewed and committed as `aa2043e`; prompt, result and review in `docs/tirion-session-log.md`. The rest of the project predates it, so Tirion is not the tool the project was built with |
-| Three-minute demo video | shot list ready in `docs/video-script.md`, not recorded |
+| Three-minute demo video | **recorded**: `docs/night-court-demo.mp4`, 1:09, captioned, no audio. Shot list in `docs/video-script.md` |
 | Feedback form on Tirion and Omega | **not submitted** |
 
 Nothing in this repository claims a run, a session, an analysis or a pull
