@@ -20,11 +20,13 @@ and he decides a partial entry is worth more than none.
 
 ### The paragraph that has to be there
 
-> Written by an AI coding agent working in this repository, not with Tirion:
-> Tirion was installed and its headless interface was coded against, but no
-> authoring session was ever run through it, so the requirement that the project
-> be built with Tirion is **unmet**. The crew's fixer is deterministic Python, and no model was in its
-> decision path. The six-hour window (11:16 to 17:16 IST on 21 December) ran
+> Written by an AI coding agent working in this repository. Tirion was installed
+> and one real change was authored through its own headless interface on 22
+> December: `nightcourt start --fail-on`, session 1, reviewed and committed as
+> `aa2043e`, with the prompt and the result recorded in `docs/tirion-session-log.md`.
+> Everything else in the repository predates that session, so **the project was
+> not built with Tirion** and I am not claiming it was. The crew's fixer is
+> deterministic Python, and no model was in its decision path. The six-hour window (11:16 to 17:16 IST on 21 December) ran
 > unattended under the Omega CLI's subagent runner, but it was **not one
 > uninterrupted process**: the host kills detached processes, so it spanned
 > twelve machine restarts, most of which resumed from durable state and at least
@@ -47,7 +49,8 @@ did, cite the commit, and keep every other sentence.
 
 ### What must not appear
 
-* "Built with Tirion", "authored with Tirion", "Tirion drove the crew".
+* "Built with Tirion", "authored with Tirion", "Tirion drove the crew". One
+  reviewed change is real; the rest of the project predates it.
 * "One uninterrupted six-hour run", "no restarts", "survived every restart
   without losing state".
 * "A local model ran the agents". It did not; the model was tested and rejected.

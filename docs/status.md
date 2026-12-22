@@ -108,7 +108,7 @@ analysis, any pull request, any public repository.
 | Kill/resume demonstration | done locally, in the repo | video not recorded |
 | Demo video <= 3 min | shot list ready (`docs/video-script.md`) | not recorded |
 | Feedback form on Tirion and Omega | not submitted | needs a real Tirion/Omega session first |
-| Tirion as the authoring tool | not used | CLI and provider key unavailable; disclosed in the README as required |
+| Tirion as the authoring tool | **one change**: session 1 on 22 December authored `--fail-on` through Tirion's headless interface, reviewed and committed as `aa2043e` (`docs/tirion-session-log.md`) | the rest of the project predates the session, so the project was not built with Tirion; the README says so |
 
 ## First CI run and the gate (21 December 2026)
 

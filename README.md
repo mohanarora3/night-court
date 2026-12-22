@@ -27,9 +27,11 @@ hackathon (17–23 December 2026, closes Wed 23 Dec 11:59 PM IST).
 | Three-minute demo video | shot list ready in `docs/video-script.md`, not recorded |
 | Feedback form on Tirion and Omega | **not submitted** |
 
-Nothing in this repository claims a live Omega run, a Tirion session, a
-SonarQube analysis or a pull request that did not happen. `nightcourt doctor`
-prints the exact blocker for each adapter.
+Nothing in this repository claims a run, a session, an analysis or a pull
+request that did not happen, and it does not claim more than happened: the
+six-hour log is real and was not one uninterrupted process, the Tirion session is
+real and authored one change rather than the project, and no pull request was
+opened. `nightcourt doctor` prints the exact blocker for each adapter.
 
 ## Quickstart (local mode, no credentials)
 

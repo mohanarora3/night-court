@@ -4,9 +4,11 @@ The form asks three things about each tool: what worked, what broke, what is
 missing. Everything below is either **observed** on 21 December 2026 or marked
 **inference**. Nothing here is copied from a marketing page.
 
-Read this before submitting: **Tirion was not used to author this project.** The
-Tirion answers are documentation-level except the auth gotcha, and they say so.
-Submitting them as a report from a real authoring session would be false.
+Read this before submitting: **Tirion authored one change in this project, not the
+project.** Session 1 on 22 December produced `--fail-on` through Tirion's headless
+interface (commit `aa2043e`, `docs/tirion-session-log.md`); everything else was
+written before it. The Tirion answers below mix that one real session with
+documentation-level reading, and each says which it is.
 
 ---
 
@@ -23,8 +25,9 @@ waiting for a human. Exit codes are documented too: 75 for provider connection
 lost, 130/143 for cancelled or timed out. That last flag is the one that makes a
 coding agent usable inside an unattended pipeline at all.
 
-*Status: documentation-level. The CLI was installed for the auth check below,
-but no authoring turn was ever run, because no provider key was available.*
+*Status: documentation-level for the interface as a whole. One real authoring
+turn was later run through it (session 1, 22 December, `docs/tirion-session-log.md`),
+so this section is no longer untested, but the project was not built with it.*
 
 ### What broke
 
