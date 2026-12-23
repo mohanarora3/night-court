@@ -12,7 +12,7 @@ nightcourt/            controller, SQLite store, runner + pytest plugin, parser,
                        four roles (scout, judge, fixer, bailiff), patch manager,
                        report writer, CLI, four adapters
 fixtures/flaky_demo/   labelled demo target: 3 known-bad tests, 3 healthy ones
-tests/                 49 automated tests
+tests/                 57 automated tests
 docs/                  integrations, architecture, configuration, demo, troubleshooting, status
 scripts/               demo_local.sh, demo_kill_resume.sh, run_unattended.sh
 ```
@@ -92,7 +92,7 @@ git: unavailable - Pull requests disabled or unconfigured: missing $GITHUB_TOKEN
 
 **Real, produced here:** the sample runs, probe runs, classifications, patches,
 verification repetitions, SQLite state, JSONL logs, markdown and JSON reports,
-the kill/resume recovery, and the 49 tests.
+the kill/resume recovery, and the 57 tests.
 
 **Not real, not claimed:** any Omega run, any Tirion session, any SonarQube
 analysis, any pull request, any public repository.
@@ -104,7 +104,7 @@ analysis, any pull request, any public repository.
 | Public GitHub repo, started during the event | published, 3 commits | https://github.com/mohanarora3/night-court |
 | README explaining the agents and how to run them | done | - |
 | SonarQube Cloud project, quality gate passing on main | **done**: `mohanarora3_night-court`, gate Passed on main | new-code gate; coverage and duplication conditions were not applied because this change had fewer than 20 new lines |
-| Run log of agents working unattended for 6+ hours | **done**: 11:16:32–17:16:32 IST on 21 December 2026, `runs/omega-night-shift.log` (1,940 lines, 27 jobs, 1,765 test runs) | Omega 1.8.3 supervises; it was 12 restarts, not one uninterrupted process, and not twelve clean resumptions either: one restart started a fresh job after a workspace restore rolled the state back. See the honesty paragraph below |
+| Run log of agents working unattended for 6+ hours | **done**: 11:16:32–17:16:32 IST on 21 December 2026, `runs/omega-night-shift.log` (1,940 lines, 28 jobs, 402 work items) | Omega 1.8.3 supervises; it was 12 restarts, not one uninterrupted process, and not twelve clean resumptions either: one restart started a fresh job after a workspace restore rolled the state back. See the honesty paragraph below |
 | Kill/resume demonstration | done locally, in the repo | video not recorded |
 | Demo video <= 3 min | shot list ready (`docs/video-script.md`) | not recorded |
 | Feedback form on Tirion and Omega | not submitted | needs a real Tirion/Omega session first |
@@ -144,7 +144,7 @@ one is refused without `--force`).
 Read back from SonarQube Cloud on `main` at `d1c3e4e`:
 
 * Quality gate: **OK**, every condition passing
-* New-code coverage: **83.3%**; new-code reliability, security and
+* New-code coverage: **88.9%**; new-code reliability, security and
   maintainability ratings all A; duplications 0.0%; hotspots reviewed 100%
 * Project totals for context: 1 reliability issue, 1 maintainability issue,
   0 security issues, 47.8% coverage
@@ -180,14 +180,14 @@ What the window produced, read from the durable state and the log:
 
 | Measure | Value |
 | --- | --- |
-| Crew jobs | 27, every one `completed` |
-| Test-command runs | 1,765 |
-| Classifications | 49 `flaky`, 27 `real_bug` |
-| Patches | 49 generated, 49 verified, 0 failed |
+| Crew jobs | 28, every one `completed` |
+| Work items finished | 402 |
+| Classifications | 50 `flaky`, 28 `real_bug` |
+| Patches | 50 applied, 50 verified, 0 failed |
 | Log | 1,940 lines, 28 job sections, 166 KB |
 | First and last job | 11:12:42 and 17:13:39 IST |
 
-Two of the 27 jobs classified two of the three fixture tests rather than all
+Two of the 28 jobs classified two of the three fixture tests rather than all
 three: the scout samples a test only if it failed in the scout's initial suite
 run, and the worker test does not fail on every run, so it was not always
 detected. Those jobs still completed and patched what they found.

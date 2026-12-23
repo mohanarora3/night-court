@@ -19,12 +19,12 @@ hackathon (17–23 December 2026, closes Wed 23 Dec 11:59 PM IST).
 | --- | --- |
 | Local end-to-end demo (fixture repo) | **works**, 70 test-command runs per job |
 | Durable queue, kill and resume | **works**, proven by `scripts/demo_kill_resume.sh` |
-| Four agent roles with conservative classification | **works**, 49 automated tests |
+| Four agent roles with conservative classification | **works**, 57 automated tests |
 | Public GitHub repo | **published**: https://github.com/mohanarora3/night-court, CI green on main |
-| SonarQube quality gate green on main | **passed** on main, read from SonarQube Cloud (`mohanarora3_night-court`): all six conditions OK, new-code coverage 83.3%. It is a new-code gate, so it says nothing about the rest of the project, which still carries 1 reliability and 1 maintainability issue and 47.8% coverage |
-| Unattended six-hour Omega run + timestamped log | **done, with two caveats**: 11:16:32–17:16:32 IST, 27 jobs, 1,765 test runs, 49 `flaky`, 27 `real_bug`, 49 patches verified, 1,940-line log in `runs/omega-night-shift.log`. It was not one uninterrupted process, and it was not twelve clean resumptions either (12 restarts, most resumed from durable state, one started a fresh job after a state loss); see below |
+| SonarQube quality gate green on main | **passed** on main, read from SonarQube Cloud (`mohanarora3_night-court`): all six conditions OK, new-code coverage 88.9%. It is a new-code gate, so it says nothing about the rest of the project, which still carries 1 reliability and 1 maintainability issue and 47.8% coverage |
+| Unattended six-hour Omega run + timestamped log | **done, with two caveats**: 11:16:32–17:16:32 IST, 28 jobs, 50 `flaky`, 28 `real_bug`, 50 patches verified, 1,940-line log in `runs/omega-night-shift.log`. It was not one uninterrupted process, and it was not twelve clean resumptions either (12 restarts, most resumed from durable state, one started a fresh job after a state loss); see below |
 | Tirion as the authoring tool | **used for one change**: session 1 on 22 December authored `--fail-on` through Tirion's headless interface, reviewed and committed as `aa2043e`; prompt, result and review in `docs/tirion-session-log.md`. The rest of the project predates it, so Tirion is not the tool the project was built with |
-| Three-minute demo video | **recorded**: `docs/night-court-demo.mp4`, 1:09, captioned, no audio. Shot list in `docs/video-script.md` |
+| Three-minute demo video | **recorded**: `docs/night-court-demo.mp4`, 2:04, captioned, no audio: the Tirion session's prompt, result and diff, the Sonar gate read live, a real SIGKILL and resume, the six-hour numbers from the log, and a morning report. Shot list in `docs/video-script.md` |
 | Feedback form on Tirion and Omega | **not submitted** |
 
 Nothing in this repository claims a run, a session, an analysis or a pull
@@ -101,7 +101,7 @@ nightcourt list
 ```
 nightcourt/            the crew: controller, store, roles, adapters, CLI
 fixtures/flaky_demo/   labelled demo target: 3 known-bad tests, 3 healthy ones
-tests/                 49 tests: state/resume, parsing, classification, patches, verification
+tests/                 57 tests: state/resume, parsing, classification, patches, verification
 docs/                  integrations, architecture, configuration, demo, troubleshooting,
                        sonarqube, publishing, feedback-form, plan, status, video-script,
                        tirion-session, tirion-session-log, submission
@@ -144,14 +144,14 @@ infrastructure provides.
 | Measure | Value |
 | --- | --- |
 | Window | 11:16:32 to 17:16:32 IST, 21 December 2026 |
-| Crew jobs | 27, every one `completed` |
-| Test-command runs | 1,765 |
-| Classifications | 49 `flaky`, 27 `real_bug` |
-| Patches | 49 generated, 49 verified by re-running the test, 0 failed |
+| Crew jobs | 28, every one `completed` |
+| Work items finished | 402 (scout, judge, fix, verify, report) |
+| Classifications | 50 `flaky`, 28 `real_bug` |
+| Patches | 50 applied, 50 verified by re-running the test, 0 failed |
 | Log | `runs/omega-night-shift.log`, 1,940 lines, 28 job sections |
 | Restarts | 12; three resumed an unfinished job from the durable queue, one started a fresh job after a state loss |
 
-Two of the 27 jobs classified only two of the three fixture tests. The scout
+Two of the 28 jobs classified only two of the three fixture tests. The scout
 samples a test only if it failed in the scout's own initial suite run, and the
 worker test does not fail on every suite run, so it was not always detected. The
 job still completed and patched what it found. Real bugs are classified and left

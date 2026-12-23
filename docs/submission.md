@@ -38,13 +38,13 @@ did, cite the commit, and keep every other sentence.
 
 ### What is proven, in the words to use
 
-* 27 crew jobs, all completed, 1,765 test-command runs, in the log at
+* 28 crew jobs, all completed, 402 work items finished, in the log at
   `runs/omega-night-shift.log` (1,940 lines).
-* 49 classifications of `flaky` and 27 of `real_bug`; 49 patches generated, all
-  49 verified by re-running the test, none accepted unverified.
+* 50 classifications of `flaky` and 28 of `real_bug`; 50 patches applied, all 50
+  verified by re-running the test, none accepted unverified.
 * Kill and resume: `scripts/demo_kill_resume.sh`, and the `job.resumed` lines in
   the log with `runs_retained` greater than zero.
-* SonarQube Cloud quality gate passing on `main` on new code: 83.3% new-code
+* SonarQube Cloud quality gate passing on `main` on new code: 88.9% new-code
   coverage, all six conditions OK. It is a new-code gate, so say that too.
 
 ### What must not appear
@@ -60,7 +60,7 @@ did, cite the commit, and keep every other sentence.
 ### Form fields
 
 * Repo: https://github.com/mohanarora3/night-court
-* Video: the link, once recorded from `docs/video-script.md`
+* Video: `docs/night-court-demo.mp4` (2:04) in the repo; the shot list is `docs/video-script.md`
 * Run log: `runs/omega-night-shift.log` in the repo
 * Feedback on Tirion and Omega: `docs/feedback-form.md`, with the Tirion
   section's status line left in place
