@@ -40,8 +40,10 @@ did, cite the commit, and keep every other sentence.
 
 * 27 crew jobs over 32 runs: 28 completed, 4 interrupted and resumed, 402 work items finished, in the log at
   `runs/omega-night-shift.log` (1,940 lines).
-* 50 classifications of `flaky` and 28 of `real_bug`; 50 patches applied, all 50
-  verified by re-running the test, none accepted unverified.
+* 50 `flaky` calls on the same two tests and 28 `real_bug` calls on the same one
+  bug; 50 patch applications, all 50 verified by re-running the test, none
+  accepted unverified. The demo repo holds 2 flaky tests and 1 real bug, so these
+  counts are calls per job, not distinct defects.
 * Kill and resume: `scripts/demo_kill_resume.sh`, and the `job.resumed` lines in
   the log with `runs_retained` greater than zero.
 * SonarQube Cloud quality gate passing on `main` on new code: 88.9% new-code

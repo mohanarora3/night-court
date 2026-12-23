@@ -182,8 +182,8 @@ What the window produced, read from the durable state and the log:
 | --- | --- |
 | Crew jobs | 27 job ids over 32 runs: 28 `completed`, 4 `interrupted` |
 | Work items finished | 402 |
-| Classifications | 50 `flaky`, 28 `real_bug` |
-| Patches | 50 applied, 50 verified, 0 failed |
+| Classifications | 50 `flaky` calls on 2 tests, 28 `real_bug` calls on 1 bug |
+| Patches | 50 applications, 50 verified, 0 failed (2 distinct tests) |
 | Log | 1,940 lines, 28 job sections, 166 KB |
 | First and last job | 11:12:42 and 17:13:39 IST |
 

@@ -22,7 +22,7 @@ hackathon (17–23 December 2026, closes Wed 23 Dec 11:59 PM IST).
 | Four agent roles with conservative classification | **works**, 57 automated tests |
 | Public GitHub repo | **published**: https://github.com/mohanarora3/night-court, CI green on main |
 | SonarQube quality gate green on main | **passed** on main, read from SonarQube Cloud (`mohanarora3_night-court`): all six conditions OK, new-code coverage 88.9%. It is a new-code gate, so it says nothing about the rest of the project, which still carries 1 reliability and 1 maintainability issue and 47.8% coverage |
-| Unattended six-hour Omega run + timestamped log | **done, with two caveats**: 11:16:32–17:16:32 IST, 27 jobs over 32 runs (28 `completed`, 4 `interrupted` and resumed), 50 `flaky`, 28 `real_bug`, 50 patches verified, 1,940-line log in `runs/omega-night-shift.log`. It was not one uninterrupted process, and it was not twelve clean resumptions either (12 restarts, most resumed from durable state, one started a fresh job after a state loss); see below |
+| Unattended six-hour Omega run + timestamped log | **done, with two caveats**: 11:16:32–17:16:32 IST, 27 jobs over 32 runs (28 `completed`, 4 `interrupted` and resumed), 50 `flaky` calls on two tests, 28 `real_bug` calls on one bug, 50 patch verifications, 1,940-line log in `runs/omega-night-shift.log`. It was not one uninterrupted process, and it was not twelve clean resumptions either (12 restarts, most resumed from durable state, one started a fresh job after a state loss); see below |
 | Tirion as the authoring tool | **used for one change**: session 1 on 22 December authored `--fail-on` through Tirion's headless interface, reviewed and committed as `aa2043e`; prompt, result and review in `docs/tirion-session-log.md`. The rest of the project predates it, so Tirion is not the tool the project was built with |
 | Three-minute demo video | **recorded**: `docs/night-court-demo.mp4`, 2:04, captioned, no audio: the Tirion session's prompt, result and diff, the Sonar gate read live, a real SIGKILL and resume, the six-hour numbers from the log, and a morning report. Shot list in `docs/video-script.md` |
 | Feedback form on Tirion and Omega | **not submitted** |
@@ -146,8 +146,8 @@ infrastructure provides.
 | Window | 11:16:32 to 17:16:32 IST, 21 December 2026 |
 | Crew jobs | 27 job ids over 32 runs: 28 `completed`, 4 `interrupted` and resumed |
 | Work items finished | 402 (scout, judge, fix, verify, report) |
-| Classifications | 50 `flaky`, 28 `real_bug` |
-| Patches | 50 applied, 50 verified by re-running the test, 0 failed |
+| Classifications | 50 `flaky` calls on 2 tests, 28 `real_bug` calls on 1 bug (the demo repo is small: 2 flaky tests and 1 real bug) |
+| Patches | 50 applications, 50 verified by re-running the test, 0 failed (2 distinct tests) |
 | Log | `runs/omega-night-shift.log`, 1,940 lines, 28 job sections |
 | Restarts | 12; three resumed an unfinished job from the durable queue, one started a fresh job after a state loss |
 
