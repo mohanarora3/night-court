@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#0b0b0c"/>
+<line x1="80" y1="0" x2="80" y2="1080" stroke="#141416" stroke-width="1"/>
+<line x1="168" y1="0" x2="168" y2="1080" stroke="#141416" stroke-width="1"/>
+<line x1="256" y1="0" x2="256" y2="1080" stroke="#141416" stroke-width="1"/>
+<line x1="344" y1="0" x2="344" y2="1080" stroke="#141416" stroke-width="1"/>
+<line x1="432" y1="0" x2="432" y2="1080" stroke="#141416" stroke-width="1"/>
+<line x1="520" y1="0" x2="520" y2="1080" stroke="#141416" stroke-width="1"/>
+<line x1="608" y1="0" x2="608" y2="1080" stroke="#141416" stroke-width="1"/>
+<line x1="696" y1="0" x2="696" y2="1080" stroke="#141416" stroke-width="1"/>
+<line x1="784" y1="0" x2="784" y2="1080" stroke="#141416" stroke-width="1"/>
+<line x1="872" y1="0" x2="872" y2="1080" stroke="#141416" stroke-width="1"/>
+<line x1="960" y1="0" x2="960" y2="1080" stroke="#141416" stroke-width="1"/>
+<line x1="1048" y1="0" x2="1048" y2="1080" stroke="#141416" stroke-width="1"/>
+<line x1="1136" y1="0" x2="1136" y2="1080" stroke="#141416" stroke-width="1"/>
+<line x1="1224" y1="0" x2="1224" y2="1080" stroke="#141416" stroke-width="1"/>
+<line x1="1312" y1="0" x2="1312" y2="1080" stroke="#141416" stroke-width="1"/>
+<line x1="1400" y1="0" x2="1400" y2="1080" stroke="#141416" stroke-width="1"/>
+<line x1="1488" y1="0" x2="1488" y2="1080" stroke="#141416" stroke-width="1"/>
+<line x1="1576" y1="0" x2="1576" y2="1080" stroke="#141416" stroke-width="1"/>
+<line x1="1664" y1="0" x2="1664" y2="1080" stroke="#141416" stroke-width="1"/>
+<line x1="1752" y1="0" x2="1752" y2="1080" stroke="#141416" stroke-width="1"/>
+<line x1="1840" y1="0" x2="1840" y2="1080" stroke="#141416" stroke-width="1"/>
+<text x="80" y="150" font-family="DejaVu Sans Mono, monospace" font-size="84" fill="#ffffff" font-weight="bold" text-anchor="start" letter-spacing="0">Night Court</text>
+<text x="80" y="210" font-family="DejaVu Sans, sans-serif" font-size="38" fill="#9a9a9a" font-weight="normal" text-anchor="start" letter-spacing="0">an unattended crew for flaky Python tests</text>
+<text x="1840" y="150" font-family="DejaVu Sans Mono, monospace" font-size="30" fill="#6f6f6f" font-weight="normal" text-anchor="end" letter-spacing="0">night shift 2026</text>
+<text x="80" y="300" font-family="DejaVu Sans Mono, monospace" font-size="46" fill="#7ee787" font-weight="bold" text-anchor="start" letter-spacing="0">Omega</text>
+<text x="244" y="298" font-family="DejaVu Sans, sans-serif" font-size="34" fill="#9a9a9a" font-weight="normal" text-anchor="start" letter-spacing="0">keeps it running</text>
+<line x1="80" y1="332" x2="1840" y2="332" stroke="#34343a" stroke-width="3"/>
+<line x1="80" y1="332" x2="80" y2="360" stroke="#34343a" stroke-width="3"/>
+<line x1="1840" y1="332" x2="1840" y2="360" stroke="#34343a" stroke-width="3"/>
+<rect x="80" y="400" width="300" height="300" rx="18" fill="#121214" stroke="#2a2a2e" stroke-width="2"/>
+<text x="106" y="466" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#7ee787" font-weight="bold" text-anchor="start" letter-spacing="2">PYTHON REPO</text>
+<text x="106" y="566" font-family="DejaVu Sans Mono, monospace" font-size="50" fill="#ffffff" font-weight="bold" text-anchor="start" letter-spacing="0">flaky</text>
+<text x="106" y="620" font-family="DejaVu Sans Mono, monospace" font-size="50" fill="#ffffff" font-weight="bold" text-anchor="start" letter-spacing="0">suite</text>
+<text x="106" y="672" font-family="DejaVu Sans, sans-serif" font-size="28" fill="#9a9a9a" font-weight="normal" text-anchor="start" letter-spacing="0">pytest</text>
+<rect x="420" y="400" width="260" height="300" rx="18" fill="#121214" stroke="#2a2a2e" stroke-width="2"/>
+<text x="446" y="470" font-family="DejaVu Sans Mono, monospace" font-size="50" fill="#ffffff" font-weight="bold" text-anchor="start" letter-spacing="0">Scout</text>
+<rect x="446" y="488" width="48" height="4" fill="#7ee787"/>
+<text x="446" y="562" font-family="DejaVu Sans Mono, monospace" font-size="38" fill="#e6e6e6" font-weight="normal" text-anchor="start" letter-spacing="0">reruns</text>
+<text x="446" y="604" font-family="DejaVu Sans, sans-serif" font-size="30" fill="#9a9a9a" font-weight="normal" text-anchor="start" letter-spacing="0">the suite</text>
+<rect x="710" y="400" width="260" height="300" rx="18" fill="#121214" stroke="#2a2a2e" stroke-width="2"/>
+<text x="736" y="470" font-family="DejaVu Sans Mono, monospace" font-size="50" fill="#ffffff" font-weight="bold" text-anchor="start" letter-spacing="0">Judge</text>
+<rect x="736" y="488" width="48" height="4" fill="#7ee787"/>
+<text x="736" y="562" font-family="DejaVu Sans Mono, monospace" font-size="34" fill="#e6e6e6" font-weight="normal" text-anchor="start" letter-spacing="0">classifies</text>
+<text x="736" y="604" font-family="DejaVu Sans, sans-serif" font-size="30" fill="#9a9a9a" font-weight="normal" text-anchor="start" letter-spacing="0">each test</text>
+<rect x="1000" y="400" width="260" height="300" rx="18" fill="#121214" stroke="#2a2a2e" stroke-width="2"/>
+<text x="1026" y="470" font-family="DejaVu Sans Mono, monospace" font-size="50" fill="#ffffff" font-weight="bold" text-anchor="start" letter-spacing="0">Fixer</text>
+<rect x="1026" y="488" width="48" height="4" fill="#7ee787"/>
+<text x="1026" y="562" font-family="DejaVu Sans Mono, monospace" font-size="38" fill="#e6e6e6" font-weight="normal" text-anchor="start" letter-spacing="0">writes</text>
+<text x="1026" y="604" font-family="DejaVu Sans, sans-serif" font-size="30" fill="#9a9a9a" font-weight="normal" text-anchor="start" letter-spacing="0">the patch</text>
+<rect x="1026" y="636" width="208" height="42" rx="8" fill="#101a12" stroke="#2f6b3a" stroke-width="2"/>
+<text x="1040" y="664" font-family="DejaVu Sans Mono, monospace" font-size="24" fill="#7ee787" font-weight="normal" text-anchor="start" letter-spacing="0">via Tirion</text>
+<rect x="1290" y="400" width="260" height="300" rx="18" fill="#121214" stroke="#2a2a2e" stroke-width="2"/>
+<text x="1316" y="470" font-family="DejaVu Sans Mono, monospace" font-size="49" fill="#ffffff" font-weight="bold" text-anchor="start" letter-spacing="0">Bailiff</text>
+<rect x="1316" y="488" width="48" height="4" fill="#7ee787"/>
+<text x="1316" y="562" font-family="DejaVu Sans Mono, monospace" font-size="38" fill="#e6e6e6" font-weight="normal" text-anchor="start" letter-spacing="0">verifies</text>
+<text x="1316" y="604" font-family="DejaVu Sans, sans-serif" font-size="30" fill="#9a9a9a" font-weight="normal" text-anchor="start" letter-spacing="0">the fix</text>
+<rect x="1600" y="400" width="240" height="135" rx="18" fill="#121214" stroke="#2a2a2e" stroke-width="2"/>
+<text x="1626" y="446" font-family="DejaVu Sans Mono, monospace" font-size="26" fill="#7ee787" font-weight="bold" text-anchor="start" letter-spacing="2">REPORT</text>
+<text x="1626" y="496" font-family="DejaVu Sans, sans-serif" font-size="26" fill="#e6e6e6" font-weight="normal" text-anchor="start" letter-spacing="0">with evidence</text>
+<rect x="1600" y="565" width="240" height="135" rx="18" fill="#121214" stroke="#2a2a2e" stroke-width="2"/>
+<text x="1626" y="611" font-family="DejaVu Sans Mono, monospace" font-size="26" fill="#7ee787" font-weight="bold" text-anchor="start" letter-spacing="2">SONAR GATE</text>
+<text x="1626" y="661" font-family="DejaVu Sans, sans-serif" font-size="26" fill="#9a9a9a" font-weight="normal" text-anchor="start" letter-spacing="0">last check</text>
+<path d="M 1796 646 l 12 12 l 22 -26" fill="none" stroke="#7ee787" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 393 538 L 407 550 L 393 562" fill="none" stroke="#4a4a52" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 688 538 L 702 550 L 688 562" fill="none" stroke="#4a4a52" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 978 538 L 992 550 L 978 562" fill="none" stroke="#4a4a52" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1268 538 L 1282 550 L 1268 562" fill="none" stroke="#4a4a52" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1563 538 L 1577 550 L 1563 562" fill="none" stroke="#4a4a52" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1713 538 L 1727 550 L 1713 562" fill="none" stroke="#4a4a52" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="230" y1="700" x2="230" y2="800" stroke="#2f2f33" stroke-width="2"/>
+<line x1="550" y1="700" x2="550" y2="800" stroke="#2f2f33" stroke-width="2"/>
+<line x1="840" y1="700" x2="840" y2="800" stroke="#2f2f33" stroke-width="2"/>
+<line x1="1130" y1="700" x2="1130" y2="800" stroke="#2f2f33" stroke-width="2"/>
+<line x1="1420" y1="700" x2="1420" y2="800" stroke="#2f2f33" stroke-width="2"/>
+<line x1="1720" y1="700" x2="1720" y2="800" stroke="#2f2f33" stroke-width="2"/>
+<rect x="80" y="800" width="1760" height="160" rx="18" fill="#0f1210" stroke="#2f3a2f" stroke-width="2"/>
+<text x="112" y="872" font-family="DejaVu Sans Mono, monospace" font-size="38" fill="#7ee787" font-weight="bold" text-anchor="start" letter-spacing="2">DURABLE STATE  ·  STRUCTURED LOG</text>
+<text x="112" y="918" font-family="DejaVu Sans, sans-serif" font-size="30" fill="#9a9a9a" font-weight="normal" text-anchor="start" letter-spacing="0">written before every step</text>
+<text x="1808" y="918" font-family="DejaVu Sans, sans-serif" font-size="30" fill="#8f8f8f" font-weight="normal" text-anchor="end" letter-spacing="0">survives a kill, resumes</text>
+</svg>
