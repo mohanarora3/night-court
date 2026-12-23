@@ -38,7 +38,7 @@ did, cite the commit, and keep every other sentence.
 
 ### What is proven, in the words to use
 
-* 28 crew jobs, all completed, 402 work items finished, in the log at
+* 27 crew jobs over 32 runs: 28 completed, 4 interrupted and resumed, 402 work items finished, in the log at
   `runs/omega-night-shift.log` (1,940 lines).
 * 50 classifications of `flaky` and 28 of `real_bug`; 50 patches applied, all 50
   verified by re-running the test, none accepted unverified.

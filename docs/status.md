@@ -104,7 +104,7 @@ analysis, any pull request, any public repository.
 | Public GitHub repo, started during the event | published, 3 commits | https://github.com/mohanarora3/night-court |
 | README explaining the agents and how to run them | done | - |
 | SonarQube Cloud project, quality gate passing on main | **done**: `mohanarora3_night-court`, gate Passed on main | new-code gate; coverage and duplication conditions were not applied because this change had fewer than 20 new lines |
-| Run log of agents working unattended for 6+ hours | **done**: 11:16:32–17:16:32 IST on 21 December 2026, `runs/omega-night-shift.log` (1,940 lines, 28 jobs, 402 work items) | Omega 1.8.3 supervises; it was 12 restarts, not one uninterrupted process, and not twelve clean resumptions either: one restart started a fresh job after a workspace restore rolled the state back. See the honesty paragraph below |
+| Run log of agents working unattended for 6+ hours | **done**: 11:16:32–17:16:32 IST on 21 December 2026, `runs/omega-night-shift.log` (1,940 lines, 27 jobs over 32 runs: 28 completed, 4 interrupted and resumed) | Omega 1.8.3 supervises; it was 12 restarts, not one uninterrupted process, and not twelve clean resumptions either: one restart started a fresh job after a workspace restore rolled the state back. See the honesty paragraph below |
 | Kill/resume demonstration | done locally, in the repo | video not recorded |
 | Demo video <= 3 min | shot list ready (`docs/video-script.md`) | not recorded |
 | Feedback form on Tirion and Omega | not submitted | needs a real Tirion/Omega session first |
@@ -180,7 +180,7 @@ What the window produced, read from the durable state and the log:
 
 | Measure | Value |
 | --- | --- |
-| Crew jobs | 28, every one `completed` |
+| Crew jobs | 27 job ids over 32 runs: 28 `completed`, 4 `interrupted` |
 | Work items finished | 402 |
 | Classifications | 50 `flaky`, 28 `real_bug` |
 | Patches | 50 applied, 50 verified, 0 failed |
